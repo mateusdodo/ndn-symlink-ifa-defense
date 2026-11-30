@@ -13,7 +13,7 @@ configs="0 0 4
 0 0 0
 0 0 1"
 while read -r fibN suspN arm; do
-  for run in 1 2 3 4 5; do
+  for run in 201 202 203 204 205; do
     d=results/dev/ovh/arm${arm}_fib${fibN}_susp${suspN}_run${run}; mkdir -p "$d"
     docker exec -w /simulation/$d -e LD_LIBRARY_PATH=/usr/local/lib ndn-ifa \
       /simulation/build/ifa-arms --arm=$arm --rho=2 --fibN=$fibN --suspN=$suspN \

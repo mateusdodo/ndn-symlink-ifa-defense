@@ -145,3 +145,6 @@ PREVISOES: ramo hint constante em fibN (nao consulta a FIB); ramo normal pode cr
 Limites: tempo de parede em VM; mede so o callback da estrategia, nao o pipeline nem linha de velocidade.
 Redacao permitida: "sem reindexacao da FIB" se M1 passar; "custo constante em relacao ao tamanho da FIB"
   so se M3 passar. Nunca "O(1)" sem qualificar.
+
+## Desvio do protocolo (2026-11-30): E4
+O E4 passa a usar as sementes 201-205, reservadas a ele. As 15 execucoes feitas com as sementes 1-5 (fibN 0, 1000 e 10000) sao exploratorias e nao entram nos resultados. Motivo: separar as medidas de tempo das sementes de desenvolvimento; a mudanca nao depende de resultado.
