@@ -190,3 +190,16 @@ Motivacao: queda de recall em leave-rho-out. Feita so com dados de treino (semen
 Previsoes: P1 o fold que falha e rho=1. P2 o conjunto {ratio} mantem F1>=0.95 nos 3 folds (atacante tem outD=0 em qualquer taxa);
 {dInI} e {unsat} falham em rho=1. P3 se P2 vale, a escolha de atributos independentes da taxa entra no protocolo antes das sementes de confirmacao.
 Se P2 falhar, reporta-se. O E3 continua sendo o teste de generalizacao nunca visto no treino.
+
+## Resultado da ablacao (dev, treino, 2026-12-01)
+P1 confirmada (so rho=1 falha com todos os atributos). P2: {ratio} F1 RF 0.993/0.993/0.990, LR 0.993/0.987/0.938 -> confirmada p/ RF, refutada p/ LR em rho=3 (40 FP).
+{dInI} e {unsat} falham em rho=1 (F1 0.00-0.24). ratio do atacante = 0.0 em toda janela (verdadeiro por construcao: produtor nao responde /fake).
+ratio do usuario em runs com ataque: min 0.00, mediana 0.76, max 1.85 (FP ocorrem quando a resposta do usuario atrasa).
+Decisao (motivada por dados de treino, declarada): atributo candidato do detector = {ratio} (com dInI>0). Congelado ao marcar protocol-v1.
+Limite: o detector aprende "Interests sem resposta"; atacante com nomes validos nao esta modelado.
+
+## ANALISE declarada ANTES de rodar (2026-12-01): detector treinado em dev (rho 0-3) avaliado nos runs do E3 (A1, sementes 1-3, nAtk 4/8/16/32)
+Modelos: limiar em ratio (escolhido por F1 no treino), LR, RF; atributos {todas} e {ratio}. Rotulo: faces de attFaces dentro de [10,25]; usuario = 0.
+Previsoes: P4 com {todas}, recall cai com nAtk (taxa por face ~49/24/12 Interests/s, abaixo do minimo de treino ~160). P5 com {ratio}, recall >= 0.9 em todos os nAtk.
+P6 FPR do usuario com {ratio} fica entre 1% e 10% (pode violar H3 <=5%). P7 RF, LR e limiar em ratio sem diferenca relevante (RF nao se justifica pelo desempenho).
+Se P5 falhar com nAtk grande, reporta-se; os runs do E3 em dev (1-3) nao escolhem atributos, so verificam.
