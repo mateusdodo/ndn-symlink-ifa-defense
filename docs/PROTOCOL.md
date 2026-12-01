@@ -248,3 +248,11 @@ Verificacoes que valem: isr.csv conta so o usuario (<=24/s); A4p normalSent=599 
 Decisao: sob ataque, a metrica principal e a vazao util G; a ISR e secundaria (denominador variavel). Ameaca a validade: consumidor de laco fechado.
 Achado (dev, 3 sementes): com face compartilhada, desviar ou limitar por face (A4, A2) fica abaixo do A1. Hipotese nao verificada: enlace de Q (qbw) saturado.
 Nota: o E4 foi medido antes da alteracao da estrategia; repetir o E4 com o binario final se S1/S2 entrarem no texto.
+
+## Verificacao da atividade 4 e controle da regiao, declarados ANTES de rodar (2026-12-01; dev, sementes 1-3)
+Controle de regiao (ifa-hint-test, userHz=10, 10 s, --suspect=1 --region=0): previsao replica_recebeu=0, replica_com_hint_residual=0 e nenhum Data de A entregue.
+Com --region=1 deve reproduzir o registro de 2026-11-23 (91/91 desviados, 0 hint residual; B 83/83). Se a replica receber Interests sem a regiao, o hint nao e o que os entrega e a frase da Secao 4.4.2 deve ser reescrita.
+Validacao do simulador (Secao 4.3.5), tolerancias fixadas agora: V1 A0: ISR>=0.98 e atraso<=0.1 s. V2 A1 rho=2: Interests /fake no produtor = (C - userHz) x 15 s, +-15%, com C nominal 195.3/s.
+V3 PIT medio em t in [13,24] nas faces 257 e 258: A1 = attackHz x 2 s (vida do Interest), +-20%; A0 <= 5. V4 contadores de NACK = 0 em A0 e A1. V5 mesma semente = saida identica entre binarios; sementes 1-3 = 3 saidas distintas.
+Nota: blackhole_prod=2757 (V2, semente 1) e PIT ~800 (V3, linha do E4) ja haviam sido vistos antes de fixar as tolerancias; V2 e V3 sao checagens de sanidade, nao hipoteses.
+Tamanho real do Interest (Secao 4.3.3): ramo normal 24.6-24.9 B e ramo com hint 46.0 B (E4, sementes 201-205); o nominal de 32 B nao e o medido.
