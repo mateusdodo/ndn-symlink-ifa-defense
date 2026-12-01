@@ -1,0 +1,13 @@
+validacao,modelo,precisao,recall,f1,fpr,f1_pior_fold,TP,FP,TN,FN
+groupkfold_run,majoritaria,,0.0,0.0,0.0,0.0,0,0,2332,900
+groupkfold_run,limiar_unsat,1.0,1.0,1.0,0.0,1.0,900,0,2332,0
+groupkfold_run,reg_logistica,1.0,1.0,1.0,0.0,1.0,900,0,2332,0
+groupkfold_run,random_forest,1.0,1.0,1.0,0.0,1.0,900,0,2332,0
+leave_rho_out,majoritaria,,0.0,0.0,0.0,0.0,0,0,1752,900
+leave_rho_out,limiar_unsat,1.0,0.6666666666666666,0.8,0.0,0.0,600,0,1752,300
+leave_rho_out,reg_logistica,1.0,0.76,0.8636363636363636,0.0,0.4375,684,0,1752,216
+leave_rho_out,random_forest,1.0,0.6977777777777778,0.8219895287958116,0.0,0.17073170731707318,628,0,1752,272
+leave_pk_out,majoritaria,,0.0,0.0,0.0,0.0,0,0,2332,900
+leave_pk_out,limiar_unsat,1.0,1.0,1.0,0.0,1.0,900,0,2332,0
+leave_pk_out,reg_logistica,1.0,1.0,1.0,0.0,1.0,900,0,2332,0
+leave_pk_out,random_forest,1.0,1.0,1.0,0.0,1.0,900,0,2332,0

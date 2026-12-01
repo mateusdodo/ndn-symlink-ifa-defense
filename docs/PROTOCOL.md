@@ -168,3 +168,51 @@ Sementes: dev 1-10; confirmacao 101-130 (uma vez); E4 201-205.
 nAtk=4: A1 ISR(1s)=0.379, A2(rl=0.5)=0.438, A4=1.000. nAtk=8: A1=0.433, A2(rl=0.5)=0.433 (igual ao A1), A4=1.000.
 Previsao declarada (A2 rl=0.5 perde o efeito com nAtk>=4, ISR<0.7): CONFIRMADA. A4 nao depende de nAtk.
 Nao testados ainda: A2 rl=0.25, nAtk 16 e 32, A5. O detector precisa achar faces de ~49 Interests/s sem tela-las no treino.
+
+## Resultado do Exp. 4 (sementes 201-205, 40 execucoes, 2026-12-01)
+M1: FIB identica antes/depois em todas as configuracoes. Hash de isr.csv identico entre configuracoes por semente (5/5).
+M2: hint 46.0 B; normal 24.6 B (+21.4 B). Previsao do ramo normal (30-34 B) ERRADA; faixa do acrescimo (+16 a +30 B) confirmada.
+    Limite: os ramos veem nomes diferentes (/fake x /data); a diferenca mistura hint e nome.
+M3 (mediana vs (4,0,0); hint ~3195 ns, normal ~467 ns): hint fibN=1e3 x1.04, fibN=1e4 x1.43; hint suspN=1e2/1e4/1e6 x1.23/1.33/1.48;
+    normal fibN=1e3/1e4 x1.00/1.27; normal suspN=1e2/1e4/1e6 x1.43/2.18/3.81.
+Previsao "ramo hint constante em fibN" REFUTADA em fibN=1e4 (x1.43, fora de [0.8, 1.25]). Previsao de crescimento com suspN confirmada.
+Redacao permitida: "sem reindexacao da FIB". Proibida: "custo constante" e "O(1)". Limites: VM nao ociosa durante a execucao; so o callback.
+
+## Resultado do detector (dev, treino rho{0..3} x pico{0,40,60,80} x sementes 1-5; 3232 janelas, 900 positivas) - 2026-12-01
+GroupKFold por execucao e leave-pico-out: limiar, regressao logistica e RF com F1=1.000, FPR=0.
+Leave-rho-out: F1 limiar 0.800 / LR 0.864 / RF 0.822; precisao 1.0, FPR 0; recall 0.667 / 0.760 / 0.698 (pior fold: F1 0.000 / 0.438 / 0.171).
+Previsao (a) do protocolo ("F1>=0.98 e sem diferenca relevante"): confirmada em GroupKFold e leave-pico-out; REFUTADA em leave-rho-out.
+RF nao superou a regressao logistica. Importancias (descritivas): dInI 0.461, unsat 0.362, dOutD 0.098, ratio 0.079.
+H3 (FPR<=5%): 0% em dev; teste fraco (negativos = so a face do usuario).
+
+## ANALISE EXPLORATORIA declarada ANTES de rodar (2026-12-01): diagnostico por fold e ablacao de atributos
+Motivacao: queda de recall em leave-rho-out. Feita so com dados de treino (sementes 1-5); os runs do E3 NAO podem ser usados para escolher atributos.
+Previsoes: P1 o fold que falha e rho=1. P2 o conjunto {ratio} mantem F1>=0.95 nos 3 folds (atacante tem outD=0 em qualquer taxa);
+{dInI} e {unsat} falham em rho=1. P3 se P2 vale, a escolha de atributos independentes da taxa entra no protocolo antes das sementes de confirmacao.
+Se P2 falhar, reporta-se. O E3 continua sendo o teste de generalizacao nunca visto no treino.
+
+## Resultado da ablacao (dev, treino, 2026-12-01)
+P1 confirmada (so rho=1 falha com todos os atributos). P2: {ratio} F1 RF 0.993/0.993/0.990, LR 0.993/0.987/0.938 -> confirmada p/ RF, refutada p/ LR em rho=3 (40 FP).
+{dInI} e {unsat} falham em rho=1 (F1 0.00-0.24). ratio do atacante = 0.0 em toda janela (verdadeiro por construcao: produtor nao responde /fake).
+ratio do usuario em runs com ataque: min 0.00, mediana 0.76, max 1.85 (FP ocorrem quando a resposta do usuario atrasa).
+Decisao (motivada por dados de treino, declarada): atributo candidato do detector = {ratio} (com dInI>0). Congelado ao marcar protocol-v1.
+Limite: o detector aprende "Interests sem resposta"; atacante com nomes validos nao esta modelado.
+
+## ANALISE declarada ANTES de rodar (2026-12-01): detector treinado em dev (rho 0-3) avaliado nos runs do E3 (A1, sementes 1-3, nAtk 4/8/16/32)
+Modelos: limiar em ratio (escolhido por F1 no treino), LR, RF; atributos {todas} e {ratio}. Rotulo: faces de attFaces dentro de [10,25]; usuario = 0.
+Previsoes: P4 com {todas}, recall cai com nAtk (taxa por face ~49/24/12 Interests/s, abaixo do minimo de treino ~160). P5 com {ratio}, recall >= 0.9 em todos os nAtk.
+P6 FPR do usuario com {ratio} fica entre 1% e 10% (pode violar H3 <=5%). P7 RF, LR e limiar em ratio sem diferenca relevante (RF nao se justifica pelo desempenho).
+Se P5 falhar com nAtk grande, reporta-se; os runs do E3 em dev (1-3) nao escolhem atributos, so verificam.
+
+## Resultado do detector no E3 (dev, treino rho 0-3; teste: A1 com nAtk 4/8/16/32, sementes 1-3) - 2026-12-01
+Todas as features: recall RF 0.017 (nAtk=4) e 0.000 (8, 16, 32); LR 0.572 (4) e 0.000 (8+). {ratio}: recall 1.000 em todos os nAtk.
+FPR do usuario com {ratio}: limiar 1.1/3.4/1.1/3.4%; RF 1.1/3.4/1.1/3.4%; LR 5.7/6.7/2.3/4.5% (~90 janelas de usuario por nAtk).
+P4, P5, P6, P7 confirmadas. RF == limiar em ratio (nao se justifica por desempenho). Limite: atacante nunca recebe resposta (ratio=0 por construcao).
+
+## EXTENSAO declarada ANTES de implementar e rodar (2026-12-01; exploratoria, motivada pelos dados): granularidade da reacao
+Motivacao: a reacao por face penaliza legitimos que dividem a face com o atacante (survey, Sec. 7.1, Fig. 6; nao testado por nos).
+Justificativa independente do resultado: nomes NDN sao hierarquicos; o hint ja opera por nome.
+Testes: T1 face compartilhada (A1, A2, A4, A5 por face); T2 A4p (oraculo por prefixo); T3 A5p (detector por face e prefixo);
+T4 mesmo detector com acao limitar x desviar; T5 atacante com nomes sob o prefixo legitimo (teste de estresse).
+Previsoes: T1 A4/A5 por face custam >= 30 p.p. de ISR ao usuario; T2 A4p fica a <= 5 p.p. do A0; T5 A4p/A5p com prefixo de profundidade 1 FALHAM.
+Hipoteses H1-H5 inalteradas; esta extensao so acrescenta. Se T2 ou T3 nao superarem a reacao por face em T1, reporta-se.
