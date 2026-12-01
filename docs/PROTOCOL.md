@@ -216,3 +216,18 @@ Testes: T1 face compartilhada (A1, A2, A4, A5 por face); T2 A4p (oraculo por pre
 T4 mesmo detector com acao limitar x desviar; T5 atacante com nomes sob o prefixo legitimo (teste de estresse).
 Previsoes: T1 A4/A5 por face custam >= 30 p.p. de ISR ao usuario; T2 A4p fica a <= 5 p.p. do A0; T5 A4p/A5p com prefixo de profundidade 1 FALHAM.
 Hipoteses H1-H5 inalteradas; esta extensao so acrescenta. Se T2 ou T3 nao superarem a reacao por face em T1, reporta-se.
+
+## Verificacao de novidade (2026-12-01) e reformulacao da extensao (supera a motivacao anterior)
+Busca na literatura: reacao/deteccao por prefixo ja existe (Prefix Pushback, TDM; ISR por prefixo por face em patente PARC US 9185120).
+Fontes a confirmar nos originais antes de citar. Logo, a granularidade por prefixo NAO e a contribuicao; o candidato e a ACAO (desviar com replica x limitar).
+Desenho fatorial: granularidade {face, (face,prefixo)} x acao {limitar, desviar}. Bracos: A5 (face, desviar), A5L (face, limitar),
+A5p (face+prefixo, desviar), A5pL (face+prefixo, limitar). Oraculos: A4 (face), A4p (prefixo). Mesmo detector em todos.
+Cenarios: S0 prefixos separaveis (/fake x /data), face propria; S1 face compartilhada, prefixos separaveis (T1/T2/T3);
+S2 face compartilhada E atacante sob o prefixo legitimo (/data/<aleatorio>) (T5).
+Previsoes (margens operacionais, declaradas antes de rodar):
+P8 em S0 e S1: ISR(A5pL) e ISR(A5p) diferem <= 5 p.p. (a acao nao importa quando o prefixo separa; se P8 valer, o desvio nao se justifica ali).
+P9 em S2: ISR_usuario(A5p) - ISR_usuario(A5pL) >= +10 p.p. (desviar atende o usuario pela replica; limitar pune os dois).
+P10 em S2: A4p/A5p com prefixo de profundidade 1 nao separam atacante de usuario; o ganho vem so da acao, e depende da capacidade de Q.
+P11 em S1: A5 e A5L (por face) perdem >= 30 p.p. de ISR do usuario (face compartilhada).
+Se P8 ou P9 forem refutadas, reporta-se; a contribuicao seria entao "desviar equivale a limitar" ou "o desvio so ajuda com prefixo compartilhado".
+Baseline mais forte que o A2: A5pL (limite por face+prefixo com o mesmo detector) aproxima o que a literatura ja tem.
