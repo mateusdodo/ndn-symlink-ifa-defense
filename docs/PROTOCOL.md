@@ -203,3 +203,16 @@ Modelos: limiar em ratio (escolhido por F1 no treino), LR, RF; atributos {todas}
 Previsoes: P4 com {todas}, recall cai com nAtk (taxa por face ~49/24/12 Interests/s, abaixo do minimo de treino ~160). P5 com {ratio}, recall >= 0.9 em todos os nAtk.
 P6 FPR do usuario com {ratio} fica entre 1% e 10% (pode violar H3 <=5%). P7 RF, LR e limiar em ratio sem diferenca relevante (RF nao se justifica pelo desempenho).
 Se P5 falhar com nAtk grande, reporta-se; os runs do E3 em dev (1-3) nao escolhem atributos, so verificam.
+
+## Resultado do detector no E3 (dev, treino rho 0-3; teste: A1 com nAtk 4/8/16/32, sementes 1-3) - 2026-12-01
+Todas as features: recall RF 0.017 (nAtk=4) e 0.000 (8, 16, 32); LR 0.572 (4) e 0.000 (8+). {ratio}: recall 1.000 em todos os nAtk.
+FPR do usuario com {ratio}: limiar 1.1/3.4/1.1/3.4%; RF 1.1/3.4/1.1/3.4%; LR 5.7/6.7/2.3/4.5% (~90 janelas de usuario por nAtk).
+P4, P5, P6, P7 confirmadas. RF == limiar em ratio (nao se justifica por desempenho). Limite: atacante nunca recebe resposta (ratio=0 por construcao).
+
+## EXTENSAO declarada ANTES de implementar e rodar (2026-12-01; exploratoria, motivada pelos dados): granularidade da reacao
+Motivacao: a reacao por face penaliza legitimos que dividem a face com o atacante (survey, Sec. 7.1, Fig. 6; nao testado por nos).
+Justificativa independente do resultado: nomes NDN sao hierarquicos; o hint ja opera por nome.
+Testes: T1 face compartilhada (A1, A2, A4, A5 por face); T2 A4p (oraculo por prefixo); T3 A5p (detector por face e prefixo);
+T4 mesmo detector com acao limitar x desviar; T5 atacante com nomes sob o prefixo legitimo (teste de estresse).
+Previsoes: T1 A4/A5 por face custam >= 30 p.p. de ISR ao usuario; T2 A4p fica a <= 5 p.p. do A0; T5 A4p/A5p com prefixo de profundidade 1 FALHAM.
+Hipoteses H1-H5 inalteradas; esta extensao so acrescenta. Se T2 ou T3 nao superarem a reacao por face em T1, reporta-se.
