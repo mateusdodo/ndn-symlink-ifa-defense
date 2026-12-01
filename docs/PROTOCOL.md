@@ -168,3 +168,12 @@ Sementes: dev 1-10; confirmacao 101-130 (uma vez); E4 201-205.
 nAtk=4: A1 ISR(1s)=0.379, A2(rl=0.5)=0.438, A4=1.000. nAtk=8: A1=0.433, A2(rl=0.5)=0.433 (igual ao A1), A4=1.000.
 Previsao declarada (A2 rl=0.5 perde o efeito com nAtk>=4, ISR<0.7): CONFIRMADA. A4 nao depende de nAtk.
 Nao testados ainda: A2 rl=0.25, nAtk 16 e 32, A5. O detector precisa achar faces de ~49 Interests/s sem tela-las no treino.
+
+## Resultado do Exp. 4 (sementes 201-205, 40 execucoes, 2026-12-01)
+M1: FIB identica antes/depois em todas as configuracoes. Hash de isr.csv identico entre configuracoes por semente (5/5).
+M2: hint 46.0 B; normal 24.6 B (+21.4 B). Previsao do ramo normal (30-34 B) ERRADA; faixa do acrescimo (+16 a +30 B) confirmada.
+    Limite: os ramos veem nomes diferentes (/fake x /data); a diferenca mistura hint e nome.
+M3 (mediana vs (4,0,0); hint ~3195 ns, normal ~467 ns): hint fibN=1e3 x1.04, fibN=1e4 x1.43; hint suspN=1e2/1e4/1e6 x1.23/1.33/1.48;
+    normal fibN=1e3/1e4 x1.00/1.27; normal suspN=1e2/1e4/1e6 x1.43/2.18/3.81.
+Previsao "ramo hint constante em fibN" REFUTADA em fibN=1e4 (x1.43, fora de [0.8, 1.25]). Previsao de crescimento com suspN confirmada.
+Redacao permitida: "sem reindexacao da FIB". Proibida: "custo constante" e "O(1)". Limites: VM nao ociosa durante a execucao; so o callback.
