@@ -177,3 +177,16 @@ M3 (mediana vs (4,0,0); hint ~3195 ns, normal ~467 ns): hint fibN=1e3 x1.04, fib
     normal fibN=1e3/1e4 x1.00/1.27; normal suspN=1e2/1e4/1e6 x1.43/2.18/3.81.
 Previsao "ramo hint constante em fibN" REFUTADA em fibN=1e4 (x1.43, fora de [0.8, 1.25]). Previsao de crescimento com suspN confirmada.
 Redacao permitida: "sem reindexacao da FIB". Proibida: "custo constante" e "O(1)". Limites: VM nao ociosa durante a execucao; so o callback.
+
+## Resultado do detector (dev, treino rho{0..3} x pico{0,40,60,80} x sementes 1-5; 3232 janelas, 900 positivas) - 2026-12-01
+GroupKFold por execucao e leave-pico-out: limiar, regressao logistica e RF com F1=1.000, FPR=0.
+Leave-rho-out: F1 limiar 0.800 / LR 0.864 / RF 0.822; precisao 1.0, FPR 0; recall 0.667 / 0.760 / 0.698 (pior fold: F1 0.000 / 0.438 / 0.171).
+Previsao (a) do protocolo ("F1>=0.98 e sem diferenca relevante"): confirmada em GroupKFold e leave-pico-out; REFUTADA em leave-rho-out.
+RF nao superou a regressao logistica. Importancias (descritivas): dInI 0.461, unsat 0.362, dOutD 0.098, ratio 0.079.
+H3 (FPR<=5%): 0% em dev; teste fraco (negativos = so a face do usuario).
+
+## ANALISE EXPLORATORIA declarada ANTES de rodar (2026-12-01): diagnostico por fold e ablacao de atributos
+Motivacao: queda de recall em leave-rho-out. Feita so com dados de treino (sementes 1-5); os runs do E3 NAO podem ser usados para escolher atributos.
+Previsoes: P1 o fold que falha e rho=1. P2 o conjunto {ratio} mantem F1>=0.95 nos 3 folds (atacante tem outD=0 em qualquer taxa);
+{dInI} e {unsat} falham em rho=1. P3 se P2 vale, a escolha de atributos independentes da taxa entra no protocolo antes das sementes de confirmacao.
+Se P2 falhar, reporta-se. O E3 continua sendo o teste de generalizacao nunca visto no treino.
