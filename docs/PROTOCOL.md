@@ -148,3 +148,6 @@ Redacao permitida: "sem reindexacao da FIB" se M1 passar; "custo constante em re
 
 ## Desvio do protocolo (2026-11-30): E4
 O E4 passa a usar as sementes 201-205, reservadas a ele. As 15 execucoes feitas com as sementes 1-5 (fibN 0, 1000 e 10000) sao exploratorias e nao entram nos resultados. Motivo: separar as medidas de tempo das sementes de desenvolvimento; a mudanca nao depende de resultado.
+
+## Desvio do protocolo (2026-12-01): E4, grade da FIB
+A grade de fibN termina em 1e4 (era 1e5). Motivo: em testes preliminares a preparacao com 1e5 entradas passou de 40 min por execucao; inviavel para 5 repeticoes. A mudanca nao depende de resultado.
