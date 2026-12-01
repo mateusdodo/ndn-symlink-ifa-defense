@@ -63,9 +63,11 @@ static void OnRx(int i, std::shared_ptr<const ndn::Data>, Ptr<ndn::App>, std::sh
 
 int run(int argc, char* argv[]) {
   int suspect = 1;
+  int region = 1;
   double duration = 10.0, userHz = 10.0;
   CommandLine cmd;
   cmd.AddValue("suspect", "1 = face de A marcada como suspeita; 0 = controle", suspect);
+  cmd.AddValue("region", "1 = regiao /quarentena declarada em Q; 0 = controle sem regiao", region);
   cmd.AddValue("duration", "duracao (s)", duration);
   cmd.AddValue("userHz", "taxa de cada usuario", userHz);
   cmd.Parse(argc, argv);
@@ -95,7 +97,7 @@ int run(int argc, char* argv[]) {
 
   NodeContainer qc;
   qc.Add(q);
-  ndn::NetworkRegionTableHelper::AddRegionName(qc, ndn::Name("/quarentena"));
+  if (region) ndn::NetworkRegionTableHelper::AddRegionName(qc, ndn::Name("/quarentena"));
 
   auto l3 = r1->GetObject<ndn::L3Protocol>();
   auto faceA = l3->getFaceByNetDevice(dA.Get(1));
@@ -128,6 +130,7 @@ int run(int argc, char* argv[]) {
   Simulator::Run();
   Simulator::Destroy();
 
+  std::printf("region=%d\n", region);
   std::printf("suspect=%d faceA=%llu faceQ=%llu\n", suspect,
               (unsigned long long)faceA->getId(), (unsigned long long)faceQ->getId());
   std::printf("A: tx=%llu rx=%llu | B: tx=%llu rx=%llu\n",
