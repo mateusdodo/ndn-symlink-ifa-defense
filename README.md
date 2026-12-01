@@ -1,45 +1,17 @@
 # ndn-symlink-ifa-defense
-A non-punitive IFA mitigation framework for NDN combining Random Forest telemetries and dynamic Link Objects
 
-```markdown
-# ndn-symlink-ifa-defense
+Avaliação, por simulação (ndnSIM 2.8), de uma reação a *Interest Flooding Attacks* (IFA) em NDN que desvia o tráfego de faces suspeitas para um nó de quarentena por *Forwarding Hint*, decidida por um detector *Random Forest*. Trabalho de TCC (UFC Quixadá). **Em andamento: ainda não há resultados finais.**
 
-Um framework não punitivo de mitigação de IFA para NDN combinando telemetria
-Random Forest e Link Objects dinâmicos.
+## Status
+- `legacy/pilot-v0/` e a tag `pilot-v0`: experimento piloto. **Não é reprodutível e não deve ser citado como evidência** (rótulo vindo do nome do arquivo, poucas simulações normais distintas, sem repetição estatística, "desvio" fixo no código do usuário). Mantido por transparência.
+- Branch `v2-rebuild`: reavaliação com protocolo pré-definido (`docs/PROTOCOL.md`), sementes separadas (desenvolvimento 1-10, confirmação 101-130, E4 201-205), ISR com prazo e validação do detector agrupada por execução e por cenário.
+- Os números em `docs/PROTOCOL.md` vêm de sementes de desenvolvimento e são provisórios.
 
-## Visão Geral
+## Escopo
+Braços: A0 (sem ataque), A1 (sem defesa), A2 (limite por face), A4 (detector ideal), A5 (Random Forest), A6 (falso positivo). Não há alegação de complexidade O(1) nem de "imunidade a falsos positivos": o custo do falso positivo é medido e depende da capacidade e do limite por face da quarentena.
 
-Este repositório apresenta um framework inteligente e não punitivo para detecção
-e mitigação de Ataques de Inundação de Interest (IFA - *Interest Flooding Attacks*)
-em Redes Centradas em Dados (NDN). Desenvolvida sobre o `ndnSIM 2.8`, a solução
-integra telemetria de rede de alta precisão, um classificador baseado em Random Forest
-e **Link Objects (Symlinks)** dinâmicos. 
+## Ambiente
+Imagem `emrevoid/ndnsim:2.8` (terceiros) fixada por digest em `docs/env-v2.txt`. Gere o registro com `bash scripts/env_snapshot.sh`.
 
-Em vez de recorrer a limitação agressiva de taxa (*rate-limiting*) ou descarte de pacotes
-— que correm o risco de penalizar usuários legítimos em casos de falsos positivos —, este
-framework redireciona de forma transparente o tráfego de usuários legítimos para rotas
-de backup isoladas com complexidade O(1) quando padrões de ataque são identificados.
-
-## Principais Recursos
-
-- **Redirecionamento Não Punitivo:** Utiliza NDN Link Objects para redirecionar consumidores
-  legítimos para produtores de quarentena/backup (`/ufba/dados_backup`) sem descartar pacotes
-  ou reindexar a FIB.
-- **Telemetria Consciente do Estado:** Introduz a métrica `PIT_Leak = max(0, InInterests - OutData)`
-  para rastrear a retenção de recursos da PIT e desequilíbrios de fluxo junto com `InNacks` nativos.
-- **Classificação de Alta Precisão:** Utiliza um modelo Random Forest treinado em 35 condições
-  de rede para detectar a saturação de IFA em intervalos de amostragem de 0,1 segundo.
-- **Avaliação Reprodutível:** Fornece cenários completos de simulação em C++, conjuntos de
-  dados de telemetria em múltiplas larguras de banda (50Kbps a 10Mbps) e frequências de
-  ataque (0,1Hz a 5000Hz), além de scripts de execução automatizados.
-
-```
-
-## Metodologia e Arquitetura
-
-O pipeline de mitigação opera em um ciclo contínuo de retroalimentação em duas etapas:
-
-| Etapa | Componente | Função |
-| --- | --- | --- |
-| **1. Detecção** | `L3RateTracer` + Random Forest | Extrai `InInterests`, `OutData` e `InNacks` a cada 0,1s para calcular o `PIT_Leak`. O classificador identifica anomalias de fluxo com baixo overhead de CPU. |
-| **2. Mitigação** | Link Objects (Symlinks) | Após a confirmação do ataque, o roteador altera os ponteiros de prefixo, redirecionando o tráfego legítimo do namespace alvo (`/ufba/dados`) para canais limpos (`/ufba/dados_backup`). |
+## Créditos
+O sistema de build (`sim/waf`, `sim/wscript`, `sim/.waf-tools`) vem do minicurso SBRC 2021 (`insert-lab/mc-ndn-sbrc2021`); veja a licença original.

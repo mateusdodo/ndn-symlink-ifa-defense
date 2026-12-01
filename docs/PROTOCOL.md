@@ -57,3 +57,114 @@ de A foram a Q com ForwardingHint, 0 chegaram com hint residual, 91/91 Data reto
 B (83/83) foi ao produtor. Controle (suspect=0): 0 desvios. Estratégia: best-route
 simplificado derivado de Strategy; Q ligado direto ao R1. Evidência de consumo do hint é
 indireta (sem NS_LOG na imagem otimizada).
+
+## Calibração de A2 (dev, sementes 1-3, ataque rho=2, userHz=20, deadline 1 s)
+rlFrac 0.25 / 0.5: ISR(1s)=1.00; rlFrac 1.0: 0.92-0.95; rlFrac 2.0: ~0.49 (igual a A1).
+Goodput no prazo: A0/A2(0.5)/A4 ~18-19.5 Data/s; A1 ~3.5-4.6 Data/s.
+Contra atacante puro, A2 (rlFrac<=0.5) e A4 empatam no ISR; A4 tem menor atraso (0.022 s vs 0.12 s).
+
+## Calibração do flash crowd (dev, A0 sem atacante, sementes 1-3, 2026-11-24)
+Pico do usuário (Hz): 40 -> ISR 1.00 | 60 -> 1.00 | 80 -> 0.99 | 100 -> 0.60 | 150 -> 0.13-0.24.
+O gargalo (50 Kbps) comporta ~85-95 Data/s: o A0 satura entre 80 e 100 Hz (Data maior que Interest).
+GRADE CONGELADA (definida só com o A0, antes de qualquer resultado de A2/A6 sob flash crowd):
+  picos {40, 60, 80} Hz; A2 com rlFrac {0.25, 0.5, 1.0}; A6 com markAt=10 s.
+Picos de 100 e 150 Hz saturam o A0 e ficam fora da grade (sobrecarga, nao flash crowd).
+Limitacao: uma face legitima nao passa de ~85 Interests/s, entao A2 com rlFrac>=0.5 (limite>=98/s)
+nao deve cortar trafego legitimo nesta topologia; o custo de A2 so aparece com limite < pico.
+
+## Correção (2026-11-24)
+Os resultados de A2 e A6 em results/dev/fc/ foram obtidos com atacante (rho=2 e o padrao), nao
+"sem atacante". Sao o cenario combinado (ataque + flash crowd). Achado: A6 com Q compartilhado
+com o atacante tem ISR(1s)~0.28 e atraso ~5 s (falso positivo muito custoso); A2 so funciona em
+rlFrac~0.5 (0.25 corta o legitimo, 1.0 deixa o ataque passar).
+
+## EXPERIMENTO 2 (declarado em 2026-11-24, ANTES de qualquer execucao; exploratorio)
+Motivacao: no Experimento 1, A6 com atacante dividindo Q (50 Kbps) teve ISR(1s)~0.28 e atraso ~5 s.
+Justificativa independente do resultado: uma quarentena compartilhada sem isolamento nao e um
+desenho realista de tratamento de falso positivo.
+Mudanca: limite por face de entrada sobre Interests desviados para Q (--qFrac x capacidade, Interests/s).
+Vale so para faces suspeitas. Nada muda para faces normais. qFrac=0 reproduz o Experimento 1.
+Grade: qFrac {0.1, 0.2, 0.5}; picos {40, 60, 80} Hz; rho=2; sementes de desenvolvimento 1-3.
+Hipoteses (inalteradas): custo do falso positivo limitado (ISR(A6)-ISR(A0) >= -Z p.p.), e A4/A5
+mais robustos a calibracao que A2.
+Previsoes: A6 com qFrac=0.2 recupera o ISR do usuario (>=0.9 nos tres picos); qFrac=0.5 ainda
+satura Q (Interest com hint ~50 B -> Q comporta ~120/s); qFrac=0.1 protege Q mas pode cortar o
+usuario no pico de 80 Hz se ele ficar acima do limite. Se isso nao ocorrer, reporta-se como achado.
+O Experimento 1 e seus resultados permanecem no artigo.
+
+## Resultado do Experimento 2 (dev, sementes 1-3, rho=2) e conclusoes
+Custo do falso positivo (ISR A6 - A4, A4=0.997-0.999). qFrac 0.1: -27/-60/-68 p.p. (picos 40/60/80);
+qFrac 0.2: 0/-8.5/-38; qFrac 0.5: -8/-13/-17. Exp. 1 (sem limite): ~ -72 p.p.
+Previsoes: qFrac=0.2 >=0.9 nos 3 picos REFUTADA (0.62 em 80 Hz); qFrac=0.5 satura Q: confirmada em parte
+(0.83-0.92, sem colapso); qFrac=0.1 so corta em 80 Hz: ERRADA (limite ~19.5/s corta em todos os picos).
+Conclusao: "nao punitivo" nao se sustenta; defensavel e "degradacao limitada dependente de qFrac".
+qFrac tem o mesmo problema de calibracao do rlFrac. A2 (rl=0.5) fica perto do oraculo contra atacante unico.
+
+## EXPERIMENTO 3 (declarado em 2026-11-24, ANTES de implementar e rodar; exploratorio)
+Motivacao: A2 e dificil de superar contra atacante unico. Justificativa a verificar na literatura:
+IFA e tipicamente distribuido; limite por face nao atua se cada face fica abaixo do limite.
+Mudanca: --nAtk atacantes em faces distintas, taxa total rho dividida igualmente.
+Grade: nAtk {1, 4, 8}; rho=2; flash crowd {0, 60} Hz; A1, A2 (rlFrac 0.25/0.5), A4 (todas as faces atacantes
+suspeitas); depois A5. Sementes de desenvolvimento 1-3.
+Previsoes: A2(rl=0.5) com nAtk=4 e 8 perde o efeito (ISR(1s) < 0.7), pois cada face fica <= ~98/s;
+A2(rl=0.25) falha com nAtk=8 (49/s por face). A4 nao depende de nAtk. Se A2(rl=0.5) com nAtk=4
+mantiver ISR >= 0.9, o argumento do ataque distribuido e refutado e sera reportado.
+
+## Detector: regras declaradas antes de gerar dados
+Treino: sementes 1-5, A1 (sem defesa), rho {0,1,2,3} x pico do usuario {0,40,60,80}; 80 execucoes.
+Rotulo por face e janela: atacante e positivo apenas em [atkStart, atkStop]; user e normal sempre.
+Features (de faces.csv, por face): dInI, dOutD, dInI-dOutD, razao dOutD/dInI. Sem InNacks (sempre 0).
+Validacao: leave-one-scenario-out e agrupada por execucao. Baselines: limiar em dInI-dOutD e regressao
+logistica. Teste de generalizacao: ataque distribuido (Exp. 3) nunca visto no treino.
+
+## Revisao de literatura (2026-11-24; Benmoussa et al., ACM CSUR 55(7), 2022 + busca web)
+- IFA distribuido/baixa taxa: Secoes 4.1 e 7.2.8-7.2.12 do survey; justifica o Exp. 3.
+- EMENDA ao Exp. 3 (antes de rodar): incluir nAtk {16, 32} (baixa taxa por face); grade passa a {1,4,8,16,32}.
+- Rate limiting = 66% das solucoes (baseline A2 adequado); penaliza legitimos na mesma face (Sec. 7.1, Fig. 6).
+- Nenhuma das 43 solucoes do survey redireciona trafego para quarentena; busca nao achou uso de
+  ForwardingHint para IFA. Redacao: "ate onde conseguimos verificar".
+- Random Forest: uso comum e competitivo, sem evidencia de ser o melhor; mantem-se baselines.
+- Link Object/ForwardingHint: origem SNAMP (Afanasyev et al., 2015; NDN-0004); atribuicao a Antunes nao verificada.
+- Premissa: o roteador insere o hint (uso padrao: consumidor).
+
+## EXPERIMENTO 4: overhead do desvio (declarado em 2026-11-24, ANTES de implementar e rodar; secundario)
+Motivacao: "O(1)" nao e mensuravel no ndnSIM (sem custo de CPU simulado). Substituido por tres medidas.
+M1 (FIB): snapshot da FIB de R1 (prefixo, faces, custos) antes e depois da simulacao.
+  Hipotese: identicos em todas as execucoes. Refutada se qualquer snapshot diferir.
+  Limite: mostra ausencia de mudanca liquida, nao de eventos.
+M2 (bytes): tamanho medio do Interest (wireEncode) no ramo com hint e no ramo normal, dentro da estrategia.
+  Previsao: normal 30-34 B; com hint +16 a +30 B. Excluidos os cabecalhos de enlace.
+M3 (CPU): ns por chamada no trecho decisao+preparo do pacote (da entrada ate antes de sendInterest), por ramo,
+  com std::chrono::steady_clock dentro da simulacao. Varre-se, um fator por vez, fibN {0,1e3,1e4,1e5}
+  entradas falsas na FIB e suspN {0,1e2,1e4,1e6} faces suspeitas falsas (arm=4, rho=2, sementes 1-5,
+  execucao sequencial). Tambem arm 0 e arm 1 (PIT ~1 contra ~800) para o ramo normal.
+  "Constante": razao entre a mediana da maior e da menor configuracao dentro de [0.8, 1.25].
+PREVISOES: ramo hint constante em fibN (nao consulta a FIB); ramo normal pode crescer com fibN;
+  ambos crescem com suspN (std::set, O(log n)). Logo "constante" so se sustenta em relacao a FIB,
+  nao ao numero de faces suspeitas.
+Limites: tempo de parede em VM; mede so o callback da estrategia, nao o pipeline nem linha de velocidade.
+Redacao permitida: "sem reindexacao da FIB" se M1 passar; "custo constante em relacao ao tamanho da FIB"
+  so se M3 passar. Nunca "O(1)" sem qualificar.
+
+## Desvio do protocolo (2026-11-30): E4
+O E4 passa a usar as sementes 201-205, reservadas a ele. As 15 execucoes feitas com as sementes 1-5 (fibN 0, 1000 e 10000) sao exploratorias e nao entram nos resultados. Motivo: separar as medidas de tempo das sementes de desenvolvimento; a mudanca nao depende de resultado.
+
+## Desvio do protocolo (2026-12-01): E4, grade da FIB
+A grade de fibN termina em 1e4 (era 1e5). Motivo: em testes preliminares a preparacao com 1e5 entradas passou de 40 min por execucao; inviavel para 5 repeticoes. A mudanca nao depende de resultado.
+
+## Hipoteses e limiares (substitui a Secao 2 do esqueleto; registrado em 2026-12-01, antes de qualquer semente de confirmacao)
+Os limiares sao margens operacionais escolhidas depois de observar os dados de desenvolvimento (sementes 1-3).
+H1: ISR_d(A5) - ISR_d(A1) >= 25 p.p. (rho=2, pico 20 Hz).
+H2: ISR_d(A5) - ISR_d(A2) >= -5 p.p. (nao inferioridade), por rlFrac, em E1 e E3.
+H3: FPR por janela do Random Forest <= 5% nas tres particoes de validacao.
+H4: C_FP do A6 com atacante, qFrac=0.5, Q de 50 Kbps >= -20 p.p.
+H5: C^G_FP(A6) - C^G_FP(A2) > 0, por rlFrac e pico, sem ataque. Previsao: so rlFrac=0.25 confirma.
+Refutacao: se o IC95% incluir o limiar contrario, a hipotese e reportada como refutada.
+Grade: E1 rho{1,2,3} x pico{20,40,60,80}, rho=5 com 20 Hz, rho=0 com pico{40,60,80}; E2 rho{0,2}, pico{40,60,80},
+qFrac{0,0.1,0.2,0.5}, Q{50,100} Kbps; E3 nAtk{1,4,8,16,32}, rho=2, pico{20,60}; E4 fibN{0,1e3,1e4}, suspN{0,1e2,1e4,1e6}.
+Sementes: dev 1-10; confirmacao 101-130 (uma vez); E4 201-205.
+
+## Resultado preliminar do Exp. 3 (dev, sementes 1-3, rho=2, pico 20 Hz; codigo do nAtk commitado depois da execucao)
+nAtk=4: A1 ISR(1s)=0.379, A2(rl=0.5)=0.438, A4=1.000. nAtk=8: A1=0.433, A2(rl=0.5)=0.433 (igual ao A1), A4=1.000.
+Previsao declarada (A2 rl=0.5 perde o efeito com nAtk>=4, ISR<0.7): CONFIRMADA. A4 nao depende de nAtk.
+Nao testados ainda: A2 rl=0.25, nAtk 16 e 32, A5. O detector precisa achar faces de ~49 Interests/s sem tela-las no treino.
