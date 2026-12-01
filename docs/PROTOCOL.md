@@ -231,3 +231,10 @@ P10 em S2: A4p/A5p com prefixo de profundidade 1 nao separam atacante de usuario
 P11 em S1: A5 e A5L (por face) perdem >= 30 p.p. de ISR do usuario (face compartilhada).
 Se P8 ou P9 forem refutadas, reporta-se; a contribuicao seria entao "desviar equivale a limitar" ou "o desvio so ajuda com prefixo compartilhado".
 Baseline mais forte que o A2: A5pL (limite por face+prefixo com o mesmo detector) aproxima o que a literatura ja tem.
+
+## S1 declarado ANTES de implementar e rodar (2026-12-01; dev, sementes 1-3, rho=2, pico 20 Hz)
+S1: atacante instalado no mesmo no do usuario (--shared=1): uma unica face em R1 carrega os dois. A4p: oraculo por prefixo (--byPrefix=1, desvia so /fake).
+Configs: A0 (rho=0), A1, A2 rl{0.5,0.25}, A4 por face com qFrac{0,0.5}, A4p com qFrac 0. P11 (qFrac=0.5): A4 por face perde >=30 p.p. de ISR do usuario frente ao A0.
+P12: A4p fica a <=5 p.p. do A0 em S1. P13: A2 em S1 pune o usuario (a face compartilhada passa do limite). qFrac=0 e reportado como configuracao adicional.
+Verificacao de medida: sent_rate do usuario no A1 deve ser ~20/s; se for ~400/s o atacante contaminou a contagem e o resultado de S1 e descartado.
+Nota E4: o E4 foi medido antes desta alteracao da estrategia; se S1 entrar no texto, repetir o E4 com o binario final (~9 min).
