@@ -1,0 +1,18 @@
+=== suspect=1 region=1 ===
+region=1
+suspect=1 faceA=257 faceQ=260
+A: tx=91 rx=91 | B: tx=83 rx=83
+estrategia: enviados_com_hint=91 enviados_normais=83
+produtor_recebeu=83 replica_recebeu=91 replica_com_hint_residual=0
+=== suspect=1 region=0 ===
+region=0
+suspect=1 faceA=257 faceQ=260
+A: tx=91 rx=0 | B: tx=83 rx=83
+estrategia: enviados_com_hint=91 enviados_normais=83
+produtor_recebeu=83 replica_recebeu=0 replica_com_hint_residual=0
+=== suspect=0 region=1 ===
+region=1
+suspect=0 faceA=257 faceQ=260
+A: tx=91 rx=91 | B: tx=83 rx=83
+estrategia: enviados_com_hint=0 enviados_normais=174
+produtor_recebeu=174 replica_recebeu=0 replica_com_hint_residual=0

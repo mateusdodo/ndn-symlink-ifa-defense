@@ -256,3 +256,10 @@ Validacao do simulador (Secao 4.3.5), tolerancias fixadas agora: V1 A0: ISR>=0.9
 V3 PIT medio em t in [13,24] nas faces 257 e 258: A1 = attackHz x 2 s (vida do Interest), +-20%; A0 <= 5. V4 contadores de NACK = 0 em A0 e A1. V5 mesma semente = saida identica entre binarios; sementes 1-3 = 3 saidas distintas.
 Nota: blackhole_prod=2757 (V2, semente 1) e PIT ~800 (V3, linha do E4) ja haviam sido vistos antes de fixar as tolerancias; V2 e V3 sao checagens de sanidade, nao hipoteses.
 Tamanho real do Interest (Secao 4.3.3): ramo normal 24.6-24.9 B e ramo com hint 46.0 B (E4, sementes 201-205); o nominal de 32 B nao e o medido.
+
+## Resultado da verificacao da atividade 4 e do controle da regiao (dev, sementes 1-3; 2026-12-01)
+Controle de regiao, previsao confirmada: region=1 91/91 desviados, replica 91, hint residual 0, B 83/83 (reproduz 2026-11-23); region=0 replica recebeu 0, A rx=0, B 83/83; suspect=0 0 desvios.
+Leitura: o hint e consumido em Q (sem a regiao, os Interests desviados nao chegam a replica); nao mostra que o hint seja necessario nesta topologia (papel medido pelo A4s).
+Validacao (analysis/validate_sim.py; docs/validacao_dev.txt): V1 A0 ISR 1.000, atraso 0.022 s; V2 /fake no produtor 2757/2767/2771 (esperado 2630; +4.8/+5.2/+5.4%); V3 PIT sob ataque 823/806/811 (esperado 781; +5.4/+3.2/+3.8%), A0 max 1.4;
+V4 NACK 0 em todas as 370 execucoes de desenvolvimento; V5 mesma semente identica entre binarios (3 comparacoes), sementes 1-3 distintas. Todas as tolerancias declaradas foram cumpridas.
+Ressalvas: V2 e V3 vistos antes de fixar as tolerancias (checagens de sanidade). A coluna pit do faces.csv parece ser do roteador inteiro (a confirmar); nao ha contador de PIT por face, como diz a Secao 4.5.1.

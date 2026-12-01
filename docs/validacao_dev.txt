@@ -1,0 +1,34 @@
+== V1: A0, ISR com prazo e atraso (10 s a 25 s)
+A0 semente 1                       esperado: ISR>=0.98 e atraso<=0.1 s          observado: ISR=1.000 atraso=0.022s        OK
+A0 semente 2                       esperado: ISR>=0.98 e atraso<=0.1 s          observado: ISR=1.000 atraso=0.022s        OK
+A0 semente 3                       esperado: ISR>=0.98 e atraso<=0.1 s          observado: ISR=1.000 atraso=0.022s        OK
+
+== V2: Interests /fake no produtor, A1 rho=2
+A1 semente 1                       esperado: 2630 +-15%                         observado: 2757 (+4.8%)                   OK
+A1 semente 2                       esperado: 2630 +-15%                         observado: 2767 (+5.2%)                   OK
+A1 semente 3                       esperado: 2630 +-15%                         observado: 2771 (+5.4%)                   OK
+
+== V3: PIT por face, media em t in [13,24]
+A0 semente 1                       esperado: PIT medio <= 5                     observado: max=1.4                        OK
+A0 semente 2                       esperado: PIT medio <= 5                     observado: max=1.4                        OK
+A0 semente 3                       esperado: PIT medio <= 5                     observado: max=1.4                        OK
+A1 semente 1                       esperado: 781 +-20%                          observado: 823 (face 257)                 OK
+A1 semente 2                       esperado: 781 +-20%                          observado: 806 (face 257)                 OK
+A1 semente 3                       esperado: 781 +-20%                          observado: 811 (face 257)                 OK
+
+== V4: contadores de NACK
+A0 semente 1                       esperado: 0                                  observado: 0                              OK
+A0 semente 2                       esperado: 0                                  observado: 0                              OK
+A0 semente 3                       esperado: 0                                  observado: 0                              OK
+A1 semente 1                       esperado: 0                                  observado: 0                              OK
+A1 semente 2                       esperado: 0                                  observado: 0                              OK
+A1 semente 3                       esperado: 0                                  observado: 0                              OK
+informativo: 0 de 370 execucoes de desenvolvimento com NACK > 0 []
+
+== V5: reprodutibilidade
+arms/arm1_run1 == reg4/arm1_run1   esperado: identico (mesma semente)           observado: identico                       OK
+arms/arm1_run1 == reg5/arm1_run1   esperado: identico (mesma semente)           observado: identico                       OK
+arms/arm4_run1 == reg5/arm4_run1   esperado: identico (mesma semente)           observado: identico                       OK
+A1 sementes 1, 2, 3                esperado: 3 saidas distintas                 observado: 3 distintas                    OK
+
+RESULTADO: todas as verificacoes OK
