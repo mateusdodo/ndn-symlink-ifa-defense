@@ -238,3 +238,13 @@ Configs: A0 (rho=0), A1, A2 rl{0.5,0.25}, A4 por face com qFrac{0,0.5}, A4p com 
 P12: A4p fica a <=5 p.p. do A0 em S1. P13: A2 em S1 pune o usuario (a face compartilhada passa do limite). qFrac=0 e reportado como configuracao adicional.
 Verificacao de medida: sent_rate do usuario no A1 deve ser ~20/s; se for ~400/s o atacante contaminou a contagem e o resultado de S1 e descartado.
 Nota E4: o E4 foi medido antes desta alteracao da estrategia; se S1 entrar no texto, repetir o E4 com o binario final (~9 min).
+
+## Resultado de S1 (dev, sementes 1-3, face compartilhada, rho=2, pico 20 Hz) - 2026-12-01; commit 8de851b
+ISR(1s)/vazao(Data/s): A0 1.000/18.8; A1 0.481/4.0; A2 rl0.5 0.324/2.0; A2 rl0.25 0.176/1.1; A4 por face q0 0.312/2.5; A4 por face q0.5 0.277/2.0; A4p 1.000/18.8.
+P11, P12, P13 confirmadas. Regressao (arm1, arm4) identica ao binario anterior.
+Verificacao de medida declarada ("sent_rate ~20/s") foi mal desenhada: o consumidor e de laco fechado e o numero de nomes novos cai sob timeouts
+(hipotese: retransmissoes ocupam os ticks do ConsumerCbr; queda comeca em t=12, dois segundos apos o ataque; ja presente no E3: A1 nAtk=4, 3.0/0.379 = 7.9 novos/s).
+Verificacoes que valem: isr.csv conta so o usuario (<=24/s); A4p normalSent=599 (~20 Hz x 30 s) e hintSent=5948; a face 257 recebe ~400 Interests/s a mais em A1.
+Decisao: sob ataque, a metrica principal e a vazao util G; a ISR e secundaria (denominador variavel). Ameaca a validade: consumidor de laco fechado.
+Achado (dev, 3 sementes): com face compartilhada, desviar ou limitar por face (A4, A2) fica abaixo do A1. Hipotese nao verificada: enlace de Q (qbw) saturado.
+Nota: o E4 foi medido antes da alteracao da estrategia; repetir o E4 com o binario final se S1/S2 entrarem no texto.
