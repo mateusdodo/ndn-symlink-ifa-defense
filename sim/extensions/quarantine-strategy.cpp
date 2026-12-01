@@ -6,6 +6,7 @@ namespace nfd {
 namespace fw {
 
 std::set<FaceId> QuarantineStrategy::s_suspects;
+std::vector<Name> QuarantineStrategy::s_suspectPrefixes;
 Face* QuarantineStrategy::s_quarantineFace = nullptr;
 double QuarantineStrategy::s_rlLimit = 0;
 double QuarantineStrategy::s_qLimit = 0;
@@ -64,7 +65,13 @@ QuarantineStrategy::afterReceiveInterest(const FaceEndpoint& ingress, const Inte
 
   auto t0 = std::chrono::steady_clock::now();   // M3: inicio do trecho medido
   // A4: face suspeita -> copia com ForwardingHint -> face de Q
-  if (s_quarantineFace != nullptr && s_suspects.count(ingress.face.getId()) > 0) {
+  bool suspect = s_suspects.count(ingress.face.getId()) > 0;
+  if (!suspect) {
+    for (const auto& p : s_suspectPrefixes) {
+      if (p.isPrefixOf(interest.getName())) { suspect = true; break; }
+    }
+  }
+  if (s_quarantineFace != nullptr && suspect) {
     if (s_qLimit > 0) {   // Exp. 2: limite por face sobre o trafego desviado
       double now = ns3::Simulator::Now().GetSeconds();
       RateWin& w = s_qWin[ingress.face.getId()];

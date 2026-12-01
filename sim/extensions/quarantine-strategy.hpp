@@ -7,6 +7,7 @@
 #include <cstdint>
 #include <map>
 #include <set>
+#include <vector>
 
 namespace nfd {
 namespace fw {
@@ -29,6 +30,7 @@ public:
   struct RateWin { double start = 0; uint64_t n = 0; };
 
   static std::set<FaceId> s_suspects;
+  static std::vector<Name> s_suspectPrefixes;   // A4p: oraculo por prefixo de nome
   static Face* s_quarantineFace;
   static double s_rlLimit;
   static double s_qLimit;

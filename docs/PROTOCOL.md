@@ -216,3 +216,35 @@ Testes: T1 face compartilhada (A1, A2, A4, A5 por face); T2 A4p (oraculo por pre
 T4 mesmo detector com acao limitar x desviar; T5 atacante com nomes sob o prefixo legitimo (teste de estresse).
 Previsoes: T1 A4/A5 por face custam >= 30 p.p. de ISR ao usuario; T2 A4p fica a <= 5 p.p. do A0; T5 A4p/A5p com prefixo de profundidade 1 FALHAM.
 Hipoteses H1-H5 inalteradas; esta extensao so acrescenta. Se T2 ou T3 nao superarem a reacao por face em T1, reporta-se.
+
+## Verificacao de novidade (2026-12-01) e reformulacao da extensao (supera a motivacao anterior)
+Busca na literatura: reacao/deteccao por prefixo ja existe (Prefix Pushback, TDM; ISR por prefixo por face em patente PARC US 9185120).
+Fontes a confirmar nos originais antes de citar. Logo, a granularidade por prefixo NAO e a contribuicao; o candidato e a ACAO (desviar com replica x limitar).
+Desenho fatorial: granularidade {face, (face,prefixo)} x acao {limitar, desviar}. Bracos: A5 (face, desviar), A5L (face, limitar),
+A5p (face+prefixo, desviar), A5pL (face+prefixo, limitar). Oraculos: A4 (face), A4p (prefixo). Mesmo detector em todos.
+Cenarios: S0 prefixos separaveis (/fake x /data), face propria; S1 face compartilhada, prefixos separaveis (T1/T2/T3);
+S2 face compartilhada E atacante sob o prefixo legitimo (/data/<aleatorio>) (T5).
+Previsoes (margens operacionais, declaradas antes de rodar):
+P8 em S0 e S1: ISR(A5pL) e ISR(A5p) diferem <= 5 p.p. (a acao nao importa quando o prefixo separa; se P8 valer, o desvio nao se justifica ali).
+P9 em S2: ISR_usuario(A5p) - ISR_usuario(A5pL) >= +10 p.p. (desviar atende o usuario pela replica; limitar pune os dois).
+P10 em S2: A4p/A5p com prefixo de profundidade 1 nao separam atacante de usuario; o ganho vem so da acao, e depende da capacidade de Q.
+P11 em S1: A5 e A5L (por face) perdem >= 30 p.p. de ISR do usuario (face compartilhada).
+Se P8 ou P9 forem refutadas, reporta-se; a contribuicao seria entao "desviar equivale a limitar" ou "o desvio so ajuda com prefixo compartilhado".
+Baseline mais forte que o A2: A5pL (limite por face+prefixo com o mesmo detector) aproxima o que a literatura ja tem.
+
+## S1 declarado ANTES de implementar e rodar (2026-12-01; dev, sementes 1-3, rho=2, pico 20 Hz)
+S1: atacante instalado no mesmo no do usuario (--shared=1): uma unica face em R1 carrega os dois. A4p: oraculo por prefixo (--byPrefix=1, desvia so /fake).
+Configs: A0 (rho=0), A1, A2 rl{0.5,0.25}, A4 por face com qFrac{0,0.5}, A4p com qFrac 0. P11 (qFrac=0.5): A4 por face perde >=30 p.p. de ISR do usuario frente ao A0.
+P12: A4p fica a <=5 p.p. do A0 em S1. P13: A2 em S1 pune o usuario (a face compartilhada passa do limite). qFrac=0 e reportado como configuracao adicional.
+Verificacao de medida: sent_rate do usuario no A1 deve ser ~20/s; se for ~400/s o atacante contaminou a contagem e o resultado de S1 e descartado.
+Nota E4: o E4 foi medido antes desta alteracao da estrategia; se S1 entrar no texto, repetir o E4 com o binario final (~9 min).
+
+## Resultado de S1 (dev, sementes 1-3, face compartilhada, rho=2, pico 20 Hz) - 2026-12-01; commit 8de851b
+ISR(1s)/vazao(Data/s): A0 1.000/18.8; A1 0.481/4.0; A2 rl0.5 0.324/2.0; A2 rl0.25 0.176/1.1; A4 por face q0 0.312/2.5; A4 por face q0.5 0.277/2.0; A4p 1.000/18.8.
+P11, P12, P13 confirmadas. Regressao (arm1, arm4) identica ao binario anterior.
+Verificacao de medida declarada ("sent_rate ~20/s") foi mal desenhada: o consumidor e de laco fechado e o numero de nomes novos cai sob timeouts
+(hipotese: retransmissoes ocupam os ticks do ConsumerCbr; queda comeca em t=12, dois segundos apos o ataque; ja presente no E3: A1 nAtk=4, 3.0/0.379 = 7.9 novos/s).
+Verificacoes que valem: isr.csv conta so o usuario (<=24/s); A4p normalSent=599 (~20 Hz x 30 s) e hintSent=5948; a face 257 recebe ~400 Interests/s a mais em A1.
+Decisao: sob ataque, a metrica principal e a vazao util G; a ISR e secundaria (denominador variavel). Ameaca a validade: consumidor de laco fechado.
+Achado (dev, 3 sementes): com face compartilhada, desviar ou limitar por face (A4, A2) fica abaixo do A1. Hipotese nao verificada: enlace de Q (qbw) saturado.
+Nota: o E4 foi medido antes da alteracao da estrategia; repetir o E4 com o binario final se S1/S2 entrarem no texto.
