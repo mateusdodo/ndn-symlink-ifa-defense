@@ -263,3 +263,5 @@ Leitura: o hint e consumido em Q (sem a regiao, os Interests desviados nao chega
 Validacao (analysis/validate_sim.py; docs/validacao_dev.txt): V1 A0 ISR 1.000, atraso 0.022 s; V2 /fake no produtor 2757/2767/2771 (esperado 2630; +4.8/+5.2/+5.4%); V3 PIT sob ataque 823/806/811 (esperado 781; +5.4/+3.2/+3.8%), A0 max 1.4;
 V4 NACK 0 em todas as 370 execucoes de desenvolvimento; V5 mesma semente identica entre binarios (3 comparacoes), sementes 1-3 distintas. Todas as tolerancias declaradas foram cumpridas.
 Ressalvas: V2 e V3 vistos antes de fixar as tolerancias (checagens de sanidade). A coluna pit do faces.csv parece ser do roteador inteiro (a confirmar); nao ha contador de PIT por face, como diz a Secao 4.5.1.
+
+Confirmado (2026-12-01): a coluna pit do faces.csv e do roteador inteiro (faces 257 e 258 com pit=848 em t=15, A1 semente 1).
