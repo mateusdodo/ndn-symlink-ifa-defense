@@ -151,3 +151,15 @@ O E4 passa a usar as sementes 201-205, reservadas a ele. As 15 execucoes feitas 
 
 ## Desvio do protocolo (2026-12-01): E4, grade da FIB
 A grade de fibN termina em 1e4 (era 1e5). Motivo: em testes preliminares a preparacao com 1e5 entradas passou de 40 min por execucao; inviavel para 5 repeticoes. A mudanca nao depende de resultado.
+
+## Hipoteses e limiares (substitui a Secao 2 do esqueleto; registrado em 2026-12-01, antes de qualquer semente de confirmacao)
+Os limiares sao margens operacionais escolhidas depois de observar os dados de desenvolvimento (sementes 1-3).
+H1: ISR_d(A5) - ISR_d(A1) >= 25 p.p. (rho=2, pico 20 Hz).
+H2: ISR_d(A5) - ISR_d(A2) >= -5 p.p. (nao inferioridade), por rlFrac, em E1 e E3.
+H3: FPR por janela do Random Forest <= 5% nas tres particoes de validacao.
+H4: C_FP do A6 com atacante, qFrac=0.5, Q de 50 Kbps >= -20 p.p.
+H5: C^G_FP(A6) - C^G_FP(A2) > 0, por rlFrac e pico, sem ataque. Previsao: so rlFrac=0.25 confirma.
+Refutacao: se o IC95% incluir o limiar contrario, a hipotese e reportada como refutada.
+Grade: E1 rho{1,2,3} x pico{20,40,60,80}, rho=5 com 20 Hz, rho=0 com pico{40,60,80}; E2 rho{0,2}, pico{40,60,80},
+qFrac{0,0.1,0.2,0.5}, Q{50,100} Kbps; E3 nAtk{1,4,8,16,32}, rho=2, pico{20,60}; E4 fibN{0,1e3,1e4}, suspN{0,1e2,1e4,1e6}.
+Sementes: dev 1-10; confirmacao 101-130 (uma vez); E4 201-205.
