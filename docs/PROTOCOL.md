@@ -163,3 +163,8 @@ Refutacao: se o IC95% incluir o limiar contrario, a hipotese e reportada como re
 Grade: E1 rho{1,2,3} x pico{20,40,60,80}, rho=5 com 20 Hz, rho=0 com pico{40,60,80}; E2 rho{0,2}, pico{40,60,80},
 qFrac{0,0.1,0.2,0.5}, Q{50,100} Kbps; E3 nAtk{1,4,8,16,32}, rho=2, pico{20,60}; E4 fibN{0,1e3,1e4}, suspN{0,1e2,1e4,1e6}.
 Sementes: dev 1-10; confirmacao 101-130 (uma vez); E4 201-205.
+
+## Resultado preliminar do Exp. 3 (dev, sementes 1-3, rho=2, pico 20 Hz; codigo do nAtk commitado depois da execucao)
+nAtk=4: A1 ISR(1s)=0.379, A2(rl=0.5)=0.438, A4=1.000. nAtk=8: A1=0.433, A2(rl=0.5)=0.433 (igual ao A1), A4=1.000.
+Previsao declarada (A2 rl=0.5 perde o efeito com nAtk>=4, ISR<0.7): CONFIRMADA. A4 nao depende de nAtk.
+Nao testados ainda: A2 rl=0.25, nAtk 16 e 32, A5. O detector precisa achar faces de ~49 Interests/s sem tela-las no treino.

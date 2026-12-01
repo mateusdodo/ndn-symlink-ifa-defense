@@ -110,7 +110,7 @@ int run(int argc, char* argv[]) {
   double rho = 2.0, duration = 30.0, atkStart = 10.0, atkStop = 25.0, userHz = 20.0, rlFrac = 0.5;
   double fcPeak = 0.0, fcStart = 10.0, fcStop = 25.0, markAt = 10.0, qFrac = 0.0;
   uint32_t interestBytes = 32, payload = 32;
-  uint32_t fibN = 0, suspN = 0;
+  uint32_t fibN = 0, suspN = 0, nAtk = 1;
   std::string bw = "50Kbps", qbw = "50Kbps", outDir = ".", commit = "unknown";
 
   CommandLine cmd;
@@ -133,6 +133,7 @@ int run(int argc, char* argv[]) {
   cmd.AddValue("deadline", "prazo (s) do ISR", g_deadline);
   cmd.AddValue("outDir", "diretorio de saida (precisa existir)", outDir);
   cmd.AddValue("commit", "commit git", commit);
+  cmd.AddValue("nAtk", "Exp.3: numero de atacantes (faces distintas); taxa total rho dividida igualmente", nAtk);
   cmd.AddValue("fibN", "Exp.4: entradas falsas na FIB de R1", fibN);
   cmd.AddValue("suspN", "Exp.4: faces suspeitas falsas no conjunto da estrategia", suspN);
   cmd.Parse(argc, argv);
@@ -159,6 +160,11 @@ int run(int argc, char* argv[]) {
   bottleneck.Install(r1, prod);
   NetDeviceContainer dQ = qlink.Install(r1, q);      // Get(0) esta em R1
 
+  NodeContainer ext;   // Exp.3: atacantes extras, ligados ao R1 depois dos enlaces originais
+  ext.Create(nAtk > 1 ? nAtk - 1 : 0);
+  std::vector<NetDeviceContainer> dExt;
+  for (uint32_t i = 0; i < ext.GetN(); ++i) dExt.push_back(fast.Install(ext.Get(i), r1));
+
   ndn::StackHelper ndnHelper;
   ndnHelper.SetDefaultRoutes(false);
   ndnHelper.setCsSize(0);
@@ -169,6 +175,7 @@ int run(int argc, char* argv[]) {
 
   ndn::FibHelper::AddRoute(user, "/data", r1, 1);
   ndn::FibHelper::AddRoute(att, "/fake", r1, 1);
+  for (uint32_t i = 0; i < ext.GetN(); ++i) ndn::FibHelper::AddRoute(ext.Get(i), "/fake", r1, 1);
   ndn::FibHelper::AddRoute(r1, "/data", prod, 1);
   ndn::FibHelper::AddRoute(r1, "/fake", prod, 1);
 
@@ -180,11 +187,17 @@ int run(int argc, char* argv[]) {
   auto faceAtt = l3->getFaceByNetDevice(dAtt.Get(1));
   auto faceQ = l3->getFaceByNetDevice(dQ.Get(0));
   auto faceUser = l3->getFaceByNetDevice(dUser.Get(1));
+  std::vector<decltype(faceAtt)> faceExt;
+  for (auto& d : dExt) faceExt.push_back(l3->getFaceByNetDevice(d.Get(1)));
+  std::string attFacesStr = std::to_string(faceAtt->getId());
+  for (auto& f : faceExt) attFacesStr += ";" + std::to_string(f->getId());
   using nfd::fw::QuarantineStrategy;
   QuarantineStrategy::s_quarantineFace = faceQ.get();
   if (arm == 4) QuarantineStrategy::s_suspects.insert(faceAtt->getId());
+  if (arm == 4) for (auto& f : faceExt) QuarantineStrategy::s_suspects.insert(f->getId());
   if (arm == 6) {   // A6: face do usuario marcada por engano; atacante (se houver) tambem desviado
     if (rho > 0) QuarantineStrategy::s_suspects.insert(faceAtt->getId());
+    if (rho > 0) for (auto& f : faceExt) QuarantineStrategy::s_suspects.insert(f->getId());
     Simulator::Schedule(Seconds(markAt), &MarkSuspect, faceUser->getId());
   }
   if (arm == 2) QuarantineStrategy::s_rlLimit = rlFrac * capacityHz;
@@ -216,8 +229,8 @@ int run(int argc, char* argv[]) {
 
   if (rho > 0) {
     ndn::AppHelper aApp("ns3::ndn::ConsumerCbr");
-    aApp.SetPrefix("/fake");
-    aApp.SetAttribute("Frequency", DoubleValue(attackHz));
+    aApp.SetPrefix(nAtk > 1 ? "/fake/a0" : "/fake");
+    aApp.SetAttribute("Frequency", DoubleValue(attackHz / nAtk));
     aApp.SetAttribute("Randomize", StringValue("exponential"));
     aApp.SetAttribute("RetxTimer", StringValue("1000s"));
     ApplicationContainer ac = aApp.Install(att);
@@ -235,6 +248,19 @@ int run(int argc, char* argv[]) {
     fc.Stop(Seconds(fcStop));
     fc.Get(0)->TraceConnectWithoutContext("TransmittedInterests", MakeCallback(&OnUserTx));
     fc.Get(0)->TraceConnectWithoutContext("ReceivedDatas", MakeCallback(&OnUserRx));
+  }
+
+  if (rho > 0) {   // Exp.3: atacantes extras, prefixo proprio por atacante
+    for (uint32_t i = 0; i < ext.GetN(); ++i) {
+      ndn::AppHelper xApp("ns3::ndn::ConsumerCbr");
+      xApp.SetPrefix("/fake/a" + std::to_string(i + 1));
+      xApp.SetAttribute("Frequency", DoubleValue(attackHz / nAtk));
+      xApp.SetAttribute("Randomize", StringValue("exponential"));
+      xApp.SetAttribute("RetxTimer", StringValue("1000s"));
+      ApplicationContainer xc = xApp.Install(ext.Get(i));
+      xc.Start(Seconds(atkStart));
+      xc.Stop(Seconds(atkStop));
+    }
   }
 
   std::string fibBefore = FibSnapshot(r1);
@@ -264,7 +290,7 @@ int run(int argc, char* argv[]) {
        << "\nnormalSent=" << QuarantineStrategy::s_normalSent
        << "\nblackhole_prod=" << ndn::BlackholeProducer::s_received[prod->GetId()]
        << "\nblackhole_q=" << ndn::BlackholeProducer::s_received[q->GetId()]
-       << "\nfibN=" << fibN << "\nsuspN=" << suspN<< "\nfibBefore=" << fibBefore << "\nfibAfter=" << fibAfter<< "\nnsHint=" << QuarantineStrategy::s_nsHint << "\nnHint=" << QuarantineStrategy::s_nHint<< "\nnsNormal=" << QuarantineStrategy::s_nsNormal << "\nnNormal=" << QuarantineStrategy::s_nNormal<< "\nbytesHint=" << QuarantineStrategy::s_bytesHint << "\nbytesNormal=" << QuarantineStrategy::s_bytesNormal<< "\nqFrac=" << qFrac << "\nqDrops=" << QuarantineStrategy::s_qDrops << "\nfcPeak=" << fcPeak << "\nmarkAt=" << markAt << "\nbw=" << bw << "\nqbw=" << qbw << "\nuserHz=" << userHz
+       << "\nnAtk=" << nAtk << "\nattFaces=" << attFacesStr << "\nfibN=" << fibN << "\nsuspN=" << suspN<< "\nfibBefore=" << fibBefore << "\nfibAfter=" << fibAfter<< "\nnsHint=" << QuarantineStrategy::s_nsHint << "\nnHint=" << QuarantineStrategy::s_nHint<< "\nnsNormal=" << QuarantineStrategy::s_nsNormal << "\nnNormal=" << QuarantineStrategy::s_nNormal<< "\nbytesHint=" << QuarantineStrategy::s_bytesHint << "\nbytesNormal=" << QuarantineStrategy::s_bytesNormal<< "\nqFrac=" << qFrac << "\nqDrops=" << QuarantineStrategy::s_qDrops << "\nfcPeak=" << fcPeak << "\nmarkAt=" << markAt << "\nbw=" << bw << "\nqbw=" << qbw << "\nuserHz=" << userHz
        << "\nduration=" << duration << "\natkStart=" << atkStart << "\natkStop=" << atkStop
        << "\ndeadline=" << g_deadline << "\ncommit=" << commit << "\n";
   return 0;
