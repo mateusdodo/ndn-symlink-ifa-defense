@@ -110,7 +110,7 @@ int run(int argc, char* argv[]) {
   double rho = 2.0, duration = 30.0, atkStart = 10.0, atkStop = 25.0, userHz = 20.0, rlFrac = 0.5;
   double fcPeak = 0.0, fcStart = 10.0, fcStop = 25.0, markAt = 10.0, qFrac = 0.0;
   uint32_t interestBytes = 32, payload = 32;
-  uint32_t fibN = 0, suspN = 0, nAtk = 1;
+  uint32_t fibN = 0, suspN = 0, nAtk = 1, shared = 0, byPrefix = 0;
   std::string bw = "50Kbps", qbw = "50Kbps", outDir = ".", commit = "unknown";
 
   CommandLine cmd;
@@ -134,6 +134,8 @@ int run(int argc, char* argv[]) {
   cmd.AddValue("outDir", "diretorio de saida (precisa existir)", outDir);
   cmd.AddValue("commit", "commit git", commit);
   cmd.AddValue("nAtk", "Exp.3: numero de atacantes (faces distintas); taxa total rho dividida igualmente", nAtk);
+  cmd.AddValue("shared", "S1: atacante no mesmo no do usuario (face compartilhada em R1)", shared);
+  cmd.AddValue("byPrefix", "A4p: oraculo por prefixo (/fake) em vez de por face", byPrefix);
   cmd.AddValue("fibN", "Exp.4: entradas falsas na FIB de R1", fibN);
   cmd.AddValue("suspN", "Exp.4: faces suspeitas falsas no conjunto da estrategia", suspN);
   cmd.Parse(argc, argv);
@@ -175,6 +177,7 @@ int run(int argc, char* argv[]) {
 
   ndn::FibHelper::AddRoute(user, "/data", r1, 1);
   ndn::FibHelper::AddRoute(att, "/fake", r1, 1);
+  if (shared) ndn::FibHelper::AddRoute(user, "/fake", r1, 1);
   for (uint32_t i = 0; i < ext.GetN(); ++i) ndn::FibHelper::AddRoute(ext.Get(i), "/fake", r1, 1);
   ndn::FibHelper::AddRoute(r1, "/data", prod, 1);
   ndn::FibHelper::AddRoute(r1, "/fake", prod, 1);
@@ -189,14 +192,16 @@ int run(int argc, char* argv[]) {
   auto faceUser = l3->getFaceByNetDevice(dUser.Get(1));
   std::vector<decltype(faceAtt)> faceExt;
   for (auto& d : dExt) faceExt.push_back(l3->getFaceByNetDevice(d.Get(1)));
-  std::string attFacesStr = std::to_string(faceAtt->getId());
+  std::string attFacesStr = std::to_string(shared ? faceUser->getId() : faceAtt->getId());
   for (auto& f : faceExt) attFacesStr += ";" + std::to_string(f->getId());
   using nfd::fw::QuarantineStrategy;
   QuarantineStrategy::s_quarantineFace = faceQ.get();
-  if (arm == 4) QuarantineStrategy::s_suspects.insert(faceAtt->getId());
-  if (arm == 4) for (auto& f : faceExt) QuarantineStrategy::s_suspects.insert(f->getId());
+  auto attFaceId = shared ? faceUser->getId() : faceAtt->getId();
+  if (arm == 4 && byPrefix) QuarantineStrategy::s_suspectPrefixes.push_back(ndn::Name("/fake"));
+  if (arm == 4 && !byPrefix) QuarantineStrategy::s_suspects.insert(attFaceId);
+  if (arm == 4 && !byPrefix) for (auto& f : faceExt) QuarantineStrategy::s_suspects.insert(f->getId());
   if (arm == 6) {   // A6: face do usuario marcada por engano; atacante (se houver) tambem desviado
-    if (rho > 0) QuarantineStrategy::s_suspects.insert(faceAtt->getId());
+    if (rho > 0) QuarantineStrategy::s_suspects.insert(attFaceId);
     if (rho > 0) for (auto& f : faceExt) QuarantineStrategy::s_suspects.insert(f->getId());
     Simulator::Schedule(Seconds(markAt), &MarkSuspect, faceUser->getId());
   }
@@ -233,7 +238,7 @@ int run(int argc, char* argv[]) {
     aApp.SetAttribute("Frequency", DoubleValue(attackHz / nAtk));
     aApp.SetAttribute("Randomize", StringValue("exponential"));
     aApp.SetAttribute("RetxTimer", StringValue("1000s"));
-    ApplicationContainer ac = aApp.Install(att);
+    ApplicationContainer ac = aApp.Install(shared ? user : att);
     ac.Start(Seconds(atkStart));
     ac.Stop(Seconds(atkStop));
   }
@@ -290,7 +295,7 @@ int run(int argc, char* argv[]) {
        << "\nnormalSent=" << QuarantineStrategy::s_normalSent
        << "\nblackhole_prod=" << ndn::BlackholeProducer::s_received[prod->GetId()]
        << "\nblackhole_q=" << ndn::BlackholeProducer::s_received[q->GetId()]
-       << "\nnAtk=" << nAtk << "\nattFaces=" << attFacesStr << "\nfibN=" << fibN << "\nsuspN=" << suspN<< "\nfibBefore=" << fibBefore << "\nfibAfter=" << fibAfter<< "\nnsHint=" << QuarantineStrategy::s_nsHint << "\nnHint=" << QuarantineStrategy::s_nHint<< "\nnsNormal=" << QuarantineStrategy::s_nsNormal << "\nnNormal=" << QuarantineStrategy::s_nNormal<< "\nbytesHint=" << QuarantineStrategy::s_bytesHint << "\nbytesNormal=" << QuarantineStrategy::s_bytesNormal<< "\nqFrac=" << qFrac << "\nqDrops=" << QuarantineStrategy::s_qDrops << "\nfcPeak=" << fcPeak << "\nmarkAt=" << markAt << "\nbw=" << bw << "\nqbw=" << qbw << "\nuserHz=" << userHz
+       << "\nnAtk=" << nAtk << "\nshared=" << shared << "\nbyPrefix=" << byPrefix << "\nattFaces=" << attFacesStr << "\nfibN=" << fibN << "\nsuspN=" << suspN<< "\nfibBefore=" << fibBefore << "\nfibAfter=" << fibAfter<< "\nnsHint=" << QuarantineStrategy::s_nsHint << "\nnHint=" << QuarantineStrategy::s_nHint<< "\nnsNormal=" << QuarantineStrategy::s_nsNormal << "\nnNormal=" << QuarantineStrategy::s_nNormal<< "\nbytesHint=" << QuarantineStrategy::s_bytesHint << "\nbytesNormal=" << QuarantineStrategy::s_bytesNormal<< "\nqFrac=" << qFrac << "\nqDrops=" << QuarantineStrategy::s_qDrops << "\nfcPeak=" << fcPeak << "\nmarkAt=" << markAt << "\nbw=" << bw << "\nqbw=" << qbw << "\nuserHz=" << userHz
        << "\nduration=" << duration << "\natkStart=" << atkStart << "\natkStop=" << atkStop
        << "\ndeadline=" << g_deadline << "\ncommit=" << commit << "\n";
   return 0;
