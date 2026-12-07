@@ -8,7 +8,7 @@ A1 semente 1                       esperado: 2630 +-15%                         
 A1 semente 2                       esperado: 2630 +-15%                         observado: 2767 (+5.2%)                   OK
 A1 semente 3                       esperado: 2630 +-15%                         observado: 2771 (+5.4%)                   OK
 
-== V3: PIT por face, media em t in [13,24]
+== V3: PIT do roteador (contador unico), media em t in [13,24]
 A0 semente 1                       esperado: PIT medio <= 5                     observado: max=1.4                        OK
 A0 semente 2                       esperado: PIT medio <= 5                     observado: max=1.4                        OK
 A0 semente 3                       esperado: PIT medio <= 5                     observado: max=1.4                        OK
