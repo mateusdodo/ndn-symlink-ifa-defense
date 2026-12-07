@@ -35,7 +35,7 @@ for r in (1, 2, 3):
     obs = float(m["blackhole_prod"])
     report(f"A1 semente {r}", f"{exp:.0f} +-15%", f"{obs:.0f} ({100 * (obs / exp - 1):+.1f}%)", abs(obs / exp - 1) <= 0.15)
 
-print("\n== V3: PIT por face, media em t in [13,24]")
+print("\n== V3: PIT do roteador (contador unico), media em t in [13,24]")
 for arm in (0, 1):
     for r in (1, 2, 3):
         d = f"{BASE}/arms/arm{arm}_run{r}"
