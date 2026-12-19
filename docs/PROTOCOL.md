@@ -265,3 +265,15 @@ V4 NACK 0 em todas as 370 execucoes de desenvolvimento; V5 mesma semente identic
 Ressalvas: V2 e V3 vistos antes de fixar as tolerancias (checagens de sanidade). A coluna pit do faces.csv parece ser do roteador inteiro (a confirmar); nao ha contador de PIT por face, como diz a Secao 4.5.1.
 
 Confirmado (2026-12-01): a coluna pit do faces.csv e do roteador inteiro (faces 257 e 258 com pit=848 em t=15, A1 semente 1).
+
+## Extensão pré-tag: ação sobre a face suspeita (declarada em 2026-12-19, antes de implementar)
+
+Motivo: A5 contra A2 difere em dois fatores (quem dispara e qual é a reação). Para isolar a ação, a mesma decisão de suspeita passa a acionar ações diferentes.
+
+- `--action`: 0 desvia (padrão, comportamento atual); 1 limita a actFrac·C por face suspeita; 2 descarta.
+- Braços: A4L, A5L e A6L são A4, A5 e A6 com `--action=1`. O descarte (`--action=2`) entra só no A6 e no cenário central do E1.
+- Grade de actFrac: {0,25; 0,5; 1,0}, a mesma do A2.
+- A4s: `--noHint=1` (desvio sem Forwarding Hint), já previsto.
+- H6 (nova): CFP(A6) − CFP(A6L) > θ6, por actFrac e por pico. θ6 será fixado depois de observar as sementes 1 a 3 e antes de qualquer semente de confirmação.
+- Comparação secundária, pré-especificada: A5 contra A5L em E1 e E3 (ISR e vazão útil), Wilcoxon pareado com Holm na família.
+- Escopo no E1: A5L nos cenários ρ = 2 (4 picos) e ρ = 0 (3 picos); A4L só no cenário central.
