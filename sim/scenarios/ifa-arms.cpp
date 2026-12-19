@@ -8,6 +8,8 @@
 #include "ns3/ndnSIM/NFD/daemon/fw/forwarder.hpp"
 
 #include "quarantine-strategy.hpp"
+#include "rf-detector.hpp"
+#include <memory>
 
 #include <algorithm>
 #include <fstream>
@@ -46,6 +48,7 @@ static std::map<int, double> g_delaySum;
 static double g_deadline = 1.0;
 static std::ofstream g_faces;
 static Ptr<Node> g_r1;
+static ifa::Detector* g_det = nullptr;   // A5: detector por face (arm=5)
 
 // M1: resumo da FIB (numero de entradas : hash de prefixo|face:custo)
 static std::string FibSnapshot(Ptr<Node> n) {
@@ -101,6 +104,8 @@ static void SampleFaces(double period) {
             << static_cast<uint64_t>(c.nInNacks) << ","
             << static_cast<uint64_t>(c.nOutNacks) << ","
             << fw->getPit().size() << "\n";
+    if (g_det) g_det->OnSample(t, f.getId(), static_cast<double>(static_cast<uint64_t>(c.nInInterests)),
+                               static_cast<double>(static_cast<uint64_t>(c.nOutData)));
   }
   Simulator::Schedule(Seconds(period), &SampleFaces, period);
 }
@@ -111,12 +116,14 @@ int run(int argc, char* argv[]) {
   double fcPeak = 0.0, fcStart = 10.0, fcStop = 25.0, markAt = 10.0, qFrac = 0.0;
   uint32_t action = 0, noHint = 0;
   double actFrac = 0.5;
+  uint32_t kWin = 2;   // A5: janelas positivas consecutivas (a calibrar nas sementes 6-10)
+  double tMin = 5.0;   // A5: tempo minimo marcada antes de reavaliar, em s (a calibrar nas sementes 6-10)
   uint32_t interestBytes = 32, payload = 32;
   uint32_t fibN = 0, suspN = 0, nAtk = 1, shared = 0, byPrefix = 0;
   std::string bw = "50Kbps", qbw = "50Kbps", outDir = ".", commit = "unknown";
 
   CommandLine cmd;
-  cmd.AddValue("arm", "0=A0 1=A1 2=A2 4=A4 6=A6", arm);
+  cmd.AddValue("arm", "0=A0 1=A1 2=A2 4=A4 5=A5 (detector) 6=A6", arm);
   cmd.AddValue("fcPeak", "taxa total do usuario no flash crowd (Hz); 0 = sem flash crowd", fcPeak);
   cmd.AddValue("fcStart", "inicio do flash crowd (s)", fcStart);
   cmd.AddValue("fcStop", "fim do flash crowd (s)", fcStop);
@@ -143,6 +150,8 @@ int run(int argc, char* argv[]) {
   cmd.AddValue("action", "acao sobre face suspeita: 0=desvia, 1=limita a actFrac*C por face, 2=descarta", action);
   cmd.AddValue("actFrac", "action=1: limite por face suspeita = actFrac x capacidade (0 = sem limite)", actFrac);
   cmd.AddValue("noHint", "A4s: desvia para Q sem Forwarding Hint", noHint);
+  cmd.AddValue("kWin", "A5: janelas positivas consecutivas para marcar a face", kWin);
+  cmd.AddValue("tMin", "A5: tempo minimo (s) marcada antes de reavaliar", tMin);
   cmd.Parse(argc, argv);
   if (action > 2) { std::cerr << "action invalida (0, 1 ou 2)\n"; return 2; }
 
@@ -212,6 +221,14 @@ int run(int argc, char* argv[]) {
     Simulator::Schedule(Seconds(markAt), &MarkSuspect, faceUser->getId());
   }
   if (arm == 2) QuarantineStrategy::s_rlLimit = rlFrac * capacityHz;
+  std::unique_ptr<ifa::Detector> det;
+  if (arm == 5) {
+    det.reset(new ifa::Detector(kWin, tMin, outDir + "/detector.csv"));
+    det->AddFace(faceUser->getId());
+    det->AddFace(faceAtt->getId());
+    for (auto& f : faceExt) det->AddFace(f->getId());
+    g_det = det.get();
+  }
   QuarantineStrategy::s_qLimit = qFrac * capacityHz;
   QuarantineStrategy::s_action = (int)action;
   QuarantineStrategy::s_actLimit = actFrac * capacityHz;
@@ -304,7 +321,8 @@ int run(int argc, char* argv[]) {
        << "\nnormalSent=" << QuarantineStrategy::s_normalSent
        << "\nblackhole_prod=" << ndn::BlackholeProducer::s_received[prod->GetId()]
        << "\nblackhole_q=" << ndn::BlackholeProducer::s_received[q->GetId()]
-       << "\nnAtk=" << nAtk << "\nshared=" << shared << "\nbyPrefix=" << byPrefix << "\nattFaces=" << attFacesStr << "\nfibN=" << fibN << "\nsuspN=" << suspN<< "\nfibBefore=" << fibBefore << "\nfibAfter=" << fibAfter<< "\nnsHint=" << QuarantineStrategy::s_nsHint << "\nnHint=" << QuarantineStrategy::s_nHint<< "\nnsNormal=" << QuarantineStrategy::s_nsNormal << "\nnNormal=" << QuarantineStrategy::s_nNormal<< "\nbytesHint=" << QuarantineStrategy::s_bytesHint << "\nbytesNormal=" << QuarantineStrategy::s_bytesNormal<< "\naction=" << action << "\nactFrac=" << actFrac << "\nactDrops=" << QuarantineStrategy::s_actDrops << "\nnoHint=" << noHint
+       << "\nnAtk=" << nAtk << "\nshared=" << shared << "\nbyPrefix=" << byPrefix << "\nattFaces=" << attFacesStr << "\nfibN=" << fibN << "\nsuspN=" << suspN<< "\nfibBefore=" << fibBefore << "\nfibAfter=" << fibAfter<< "\nnsHint=" << QuarantineStrategy::s_nsHint << "\nnHint=" << QuarantineStrategy::s_nHint<< "\nnsNormal=" << QuarantineStrategy::s_nsNormal << "\nnNormal=" << QuarantineStrategy::s_nNormal<< "\nbytesHint=" << QuarantineStrategy::s_bytesHint << "\nbytesNormal=" << QuarantineStrategy::s_bytesNormal<< "\nkWin=" << kWin << "\ntMin=" << tMin << "\ndetFirst=" << (det ? det->Summary() : std::string("none"))
+       << "\naction=" << action << "\nactFrac=" << actFrac << "\nactDrops=" << QuarantineStrategy::s_actDrops << "\nnoHint=" << noHint
        << "\nqFrac=" << qFrac << "\nqDrops=" << QuarantineStrategy::s_qDrops << "\nfcPeak=" << fcPeak << "\nmarkAt=" << markAt << "\nbw=" << bw << "\nqbw=" << qbw << "\nuserHz=" << userHz
        << "\nduration=" << duration << "\natkStart=" << atkStart << "\natkStop=" << atkStop
        << "\ndeadline=" << g_deadline << "\ncommit=" << commit << "\n";

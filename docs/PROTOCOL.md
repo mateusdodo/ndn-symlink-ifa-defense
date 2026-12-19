@@ -279,3 +279,9 @@ Motivo: A5 contra A2 difere em dois fatores (quem dispara e qual é a reação).
 - Escopo no E1: A5L nos cenários ρ = 2 (4 picos) e ρ = 0 (3 picos); A4L só no cenário central.
 
 Nota (2026-12-19): a extensão acima implementa o T4/A5L da extensão de 2026-12-01 (ação limitar × desviar sob o mesmo detector). A4L, A6L e H6 são acréscimos; havendo conflito de escopo, vale o mais restritivo.
+
+## Calibração de kWin e tMin (declarada em 2026-12-19, antes de rodar; sementes 6 a 10)
+Detector: Random Forest sobre `ratio`, treinado em todas as execuções de treino (sementes 1 a 5), exportado por ml/export_rf.py; modelo identificado pelo md5 do conjunto de treino no cabeçalho de rf-model.hpp.
+- kWin ∈ {1, 2, 3}, com tMin = 5 s: escolhe-se o menor kWin sem nenhuma face de usuário marcada em ρ = 0 (picos 0, 40, 60 e 80 Hz, sementes 6 a 10). Se nenhum satisfizer, o de menos execuções com face de usuário marcada; empate, o menor tempo até detecção em ρ = 2 (pico 20 Hz).
+- tMin ∈ {2, 5, 10}, com o kWin escolhido: o menor valor sem oscilação (face marcada e desmarcada mais de uma vez) em nenhuma execução. Se nenhuma face de usuário for marcada em nenhuma execução, tMin não é exercitado, fica em 5 s e isso é relatado.
+Limite conhecido: o tempo até detecção é pelo menos kWin segundos, e nesse intervalo o usuário sofre o ataque sem defesa (o A2 age desde o primeiro segundo).
