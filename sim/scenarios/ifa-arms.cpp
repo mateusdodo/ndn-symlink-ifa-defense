@@ -109,6 +109,8 @@ int run(int argc, char* argv[]) {
   int arm = 1;
   double rho = 2.0, duration = 30.0, atkStart = 10.0, atkStop = 25.0, userHz = 20.0, rlFrac = 0.5;
   double fcPeak = 0.0, fcStart = 10.0, fcStop = 25.0, markAt = 10.0, qFrac = 0.0;
+  uint32_t action = 0, noHint = 0;
+  double actFrac = 0.5;
   uint32_t interestBytes = 32, payload = 32;
   uint32_t fibN = 0, suspN = 0, nAtk = 1, shared = 0, byPrefix = 0;
   std::string bw = "50Kbps", qbw = "50Kbps", outDir = ".", commit = "unknown";
@@ -138,7 +140,11 @@ int run(int argc, char* argv[]) {
   cmd.AddValue("byPrefix", "A4p: oraculo por prefixo (/fake) em vez de por face", byPrefix);
   cmd.AddValue("fibN", "Exp.4: entradas falsas na FIB de R1", fibN);
   cmd.AddValue("suspN", "Exp.4: faces suspeitas falsas no conjunto da estrategia", suspN);
+  cmd.AddValue("action", "acao sobre face suspeita: 0=desvia, 1=limita a actFrac*C por face, 2=descarta", action);
+  cmd.AddValue("actFrac", "action=1: limite por face suspeita = actFrac x capacidade (0 = sem limite)", actFrac);
+  cmd.AddValue("noHint", "A4s: desvia para Q sem Forwarding Hint", noHint);
   cmd.Parse(argc, argv);
+  if (action > 2) { std::cerr << "action invalida (0, 1 ou 2)\n"; return 2; }
 
   if (arm == 0) rho = 0;
   double capacityHz = DataRate(bw).GetBitRate() / 8.0 / interestBytes;
@@ -207,6 +213,9 @@ int run(int argc, char* argv[]) {
   }
   if (arm == 2) QuarantineStrategy::s_rlLimit = rlFrac * capacityHz;
   QuarantineStrategy::s_qLimit = qFrac * capacityHz;
+  QuarantineStrategy::s_action = (int)action;
+  QuarantineStrategy::s_actLimit = actFrac * capacityHz;
+  QuarantineStrategy::s_noHint = (noHint != 0);
   for (uint32_t i = 0; i < fibN; ++i)
     ndn::FibHelper::AddRoute(r1, ndn::Name("/dummy/" + std::to_string(i)), prod, 1);
   for (uint32_t i = 0; i < suspN; ++i)
@@ -295,7 +304,8 @@ int run(int argc, char* argv[]) {
        << "\nnormalSent=" << QuarantineStrategy::s_normalSent
        << "\nblackhole_prod=" << ndn::BlackholeProducer::s_received[prod->GetId()]
        << "\nblackhole_q=" << ndn::BlackholeProducer::s_received[q->GetId()]
-       << "\nnAtk=" << nAtk << "\nshared=" << shared << "\nbyPrefix=" << byPrefix << "\nattFaces=" << attFacesStr << "\nfibN=" << fibN << "\nsuspN=" << suspN<< "\nfibBefore=" << fibBefore << "\nfibAfter=" << fibAfter<< "\nnsHint=" << QuarantineStrategy::s_nsHint << "\nnHint=" << QuarantineStrategy::s_nHint<< "\nnsNormal=" << QuarantineStrategy::s_nsNormal << "\nnNormal=" << QuarantineStrategy::s_nNormal<< "\nbytesHint=" << QuarantineStrategy::s_bytesHint << "\nbytesNormal=" << QuarantineStrategy::s_bytesNormal<< "\nqFrac=" << qFrac << "\nqDrops=" << QuarantineStrategy::s_qDrops << "\nfcPeak=" << fcPeak << "\nmarkAt=" << markAt << "\nbw=" << bw << "\nqbw=" << qbw << "\nuserHz=" << userHz
+       << "\nnAtk=" << nAtk << "\nshared=" << shared << "\nbyPrefix=" << byPrefix << "\nattFaces=" << attFacesStr << "\nfibN=" << fibN << "\nsuspN=" << suspN<< "\nfibBefore=" << fibBefore << "\nfibAfter=" << fibAfter<< "\nnsHint=" << QuarantineStrategy::s_nsHint << "\nnHint=" << QuarantineStrategy::s_nHint<< "\nnsNormal=" << QuarantineStrategy::s_nsNormal << "\nnNormal=" << QuarantineStrategy::s_nNormal<< "\nbytesHint=" << QuarantineStrategy::s_bytesHint << "\nbytesNormal=" << QuarantineStrategy::s_bytesNormal<< "\naction=" << action << "\nactFrac=" << actFrac << "\nactDrops=" << QuarantineStrategy::s_actDrops << "\nnoHint=" << noHint
+       << "\nqFrac=" << qFrac << "\nqDrops=" << QuarantineStrategy::s_qDrops << "\nfcPeak=" << fcPeak << "\nmarkAt=" << markAt << "\nbw=" << bw << "\nqbw=" << qbw << "\nuserHz=" << userHz
        << "\nduration=" << duration << "\natkStart=" << atkStart << "\natkStop=" << atkStop
        << "\ndeadline=" << g_deadline << "\ncommit=" << commit << "\n";
   return 0;

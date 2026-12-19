@@ -277,3 +277,5 @@ Motivo: A5 contra A2 difere em dois fatores (quem dispara e qual é a reação).
 - H6 (nova): CFP(A6) − CFP(A6L) > θ6, por actFrac e por pico. θ6 será fixado depois de observar as sementes 1 a 3 e antes de qualquer semente de confirmação.
 - Comparação secundária, pré-especificada: A5 contra A5L em E1 e E3 (ISR e vazão útil), Wilcoxon pareado com Holm na família.
 - Escopo no E1: A5L nos cenários ρ = 2 (4 picos) e ρ = 0 (3 picos); A4L só no cenário central.
+
+Nota (2026-12-19): a extensão acima implementa o T4/A5L da extensão de 2026-12-01 (ação limitar × desviar sob o mesmo detector). A4L, A6L e H6 são acréscimos; havendo conflito de escopo, vale o mais restritivo.

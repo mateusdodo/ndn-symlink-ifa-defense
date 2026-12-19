@@ -35,6 +35,11 @@ public:
   static double s_rlLimit;
   static double s_qLimit;
   static std::map<FaceId, RateWin> s_qWin;
+  static int s_action;        // acao sobre face suspeita: 0 desvia (padrao), 1 limita, 2 descarta
+  static double s_actLimit;   // acao 1: limite por face suspeita (Interests/s); 0 = sem limite
+  static bool s_noHint;       // A4s: desvia sem Forwarding Hint
+  static std::map<FaceId, RateWin> s_actWin;
+  static uint64_t s_actDrops;
   static std::map<FaceId, RateWin> s_win;
   static uint64_t s_hintSent, s_normalSent, s_rlDrops, s_qDrops;
   static uint64_t s_nsHint, s_nHint, s_nsNormal, s_nNormal, s_bytesHint, s_bytesNormal;
