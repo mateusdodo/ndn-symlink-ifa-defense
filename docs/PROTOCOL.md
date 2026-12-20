@@ -336,3 +336,9 @@ P21b: ISR(A4s, qFrac = 0) ≤ ISR(A1) + 5 p.p.; ISR(A4, qFrac = 0) ≥ 0,95 · I
 P21c (qFrac = 0,5): ISR(A4s) ≥ 0,95 · ISR(A0), mas o atraso do A4s é pelo menos 3 vezes o do A4 (dev: 0,119 s contra 0,024 s).
 E5 passa a ter A4 e A4s com qFrac ∈ {0; 0,5}, além dos demais braços.
 Correção de código (2026-12-20): a primeira versão do patch de usuário B lia o id da face depois de Simulator::Destroy() e derrubava as execuções com nUserB = 1; corrigido por scripts/patch_faceb_fix.py. Nenhuma execução afetada entra em resultado.
+
+## Resultado de dev de usuário B e do controle de hint em topo = 2 (2026-12-20; semente 1)
+P21b CONFIRMADA em dev: A4s (qFrac = 0, topo = 2) teve ISR 0,432, vazão 3,6/s, atraso 3,329 s e 2756 Interests no produtor, os mesmos valores do A1; A4 (qFrac = 0, topo = 2) teve ISR 1,000, atraso 0,024 s, 0 no produtor e 1808 em Q.
+P19 confirmada em dev: com userBHz = 10, B tem ISR 1,000 e vazão 10,3/s no A4 (9,8/s no A0), e 0,417 no A1.
+P20, parte do A2, confirmada em dev: com userBHz = 60 e ρ = 0, a vazão de B é 46,2/s no A2 (rlFrac 0,25) contra 62,6/s no A0 (razão 0,74; previsto ≤ 0,85). A parte A6/A6L ainda não foi medida no desenho previsto (A em 20 Hz).
+Exploratório fora do desenho (A em 40 Hz + B em 60 Hz, total acima da capacidade; semente 1): A0 ISR 0,658 (A) e 0,616 (B); A6 ISR 1,000 (A) e 1,000 (B); A6L (actFrac 0,25) 0,623 e 0,591; A2 (rlFrac 0,25) 1,000 e 1,000 com vazão de B de 47,7/s contra 59,1/s no A6. Leitura: com a rede saturada, desviar o usuário marcado a Q soma a capacidade do enlace de Q, e o CFP pode ser negativo; o A2 protege A cortando B.
