@@ -308,3 +308,10 @@ Hipótese: o desvio com atacante dividindo Q custa mais que o A6L(0,5) também p
 A6s: A6 com `--noHint=1`, ρ = 2, qFrac = 0,5, picos {40, 60, 80} Hz.
 Predição P17: ISR(A6s) − ISR(A6) ≥ 5 p.p. aos 60 e 80 Hz. Se ficar a menos de 5 p.p. do A6L(0,5), a diferença de bytes basta para explicar; se não recuperar ≥ 5 p.p., a hipótese é refutada e reportada.
 Se P17 valer, o hint tem custo comprovado nesta topologia e isso entra na discussão; o benefício dele está em topologias com Q a mais de um salto, que não foram testadas.
+
+## Resultado da emenda e do A6s (dev; 2026-12-20)
+Estresse (kWin ∈ {1, 2}, ρ = 2, picos 40/60/80, nAtk 1/8/32, sementes 6 a 10; 45 execuções por kWin): nenhuma face de usuário marcada; todos os atacantes detectados; tempo até detecção máximo de 1,0 s (kWin = 1) e 2,0 s (kWin = 2). Pela regra: kWin = 1, congelado. tMin = 5 s segue não exercitado.
+A6s (sementes 1 a 3, ρ = 2, qFrac 0,5): CFP −0,0/−0,9/−2,1 p.p. nos picos 40/60/80 (vazão −0,2/−1,2/−2,7%), contra −7,8/−12,5/−16,4 do A6 com hint. P17 CONFIRMADA (ganho de +7,8/+11,6/+14,3 p.p.; limiar +5 aos 60 e 80 Hz). Os valores do A6s coincidem com os do A6L (actFrac 0,5) até a casa decimal reportada.
+Leitura: com a quarentena na mesma capacidade do enlace principal e o usuário dividindo Q com o atacante, o desvio sem hint equivale a limitar, e o hint acrescenta custo de bytes nesta topologia. A vantagem do desvio, se existir, não vem do custo do falso positivo com atacante junto.
+Predição P18 (declarada antes de qualquer semente de confirmação): no E3 com nAtk ≥ 8, ISR(A5) − ISR(A5L com actFrac 0,5 ou 1,0) ≥ +20 p.p., porque cada face envia ~49 Interests/s, abaixo do limite por face (97,6/s), e o limitador não atua, enquanto o desvio age sobre toda face marcada. Se não ocorrer, a vantagem do desvio sobre limitar fica sem sustentação e será reportada assim.
+Decisão: o A6s entra no E2 (ρ = 2, qFrac 0,5, Q de 50 Kbps, picos 40/60/80).

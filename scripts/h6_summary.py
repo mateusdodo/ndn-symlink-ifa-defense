@@ -22,7 +22,7 @@ grupos = [
     ('usuario sozinho (rho=0), referencia A0', 's_a0',
      ['s_a6_q0', 's_a6_q0.5', 's_a6L_0.25', 's_a6L_0.5', 's_a6L_1.0']),
     ('usuario com atacante (rho=2), referencia A4', 'w_a4',
-     ['w_a6_q0.5', 'w_a6L_0.25', 'w_a6L_0.5', 'w_a6L_1.0']),
+     ['w_a6_q0.5', 'w_a6s_q0.5', 'w_a6L_0.25', 'w_a6L_0.5', 'w_a6L_1.0']),
 ]
 for label, ref, tags in grupos:
     print('\n== ' + label)
