@@ -342,3 +342,6 @@ P21b CONFIRMADA em dev: A4s (qFrac = 0, topo = 2) teve ISR 0,432, vazão 3,6/s, 
 P19 confirmada em dev: com userBHz = 10, B tem ISR 1,000 e vazão 10,3/s no A4 (9,8/s no A0), e 0,417 no A1.
 P20, parte do A2, confirmada em dev: com userBHz = 60 e ρ = 0, a vazão de B é 46,2/s no A2 (rlFrac 0,25) contra 62,6/s no A0 (razão 0,74; previsto ≤ 0,85). A parte A6/A6L ainda não foi medida no desenho previsto (A em 20 Hz).
 Exploratório fora do desenho (A em 40 Hz + B em 60 Hz, total acima da capacidade; semente 1): A0 ISR 0,658 (A) e 0,616 (B); A6 ISR 1,000 (A) e 1,000 (B); A6L (actFrac 0,25) 0,623 e 0,591; A2 (rlFrac 0,25) 1,000 e 1,000 com vazão de B de 47,7/s contra 59,1/s no A6. Leitura: com a rede saturada, desviar o usuário marcado a Q soma a capacidade do enlace de Q, e o CFP pode ser negativo; o A2 protege A cortando B.
+
+## Resultado de dev da P20 completa (2026-12-20; semente 1; A em 20 Hz, B em 60 Hz, ρ = 0)
+G_B: A0 62,6/s; A2 (rlFrac 0,25) 46,2/s; A6 62,6/s; A6L (actFrac 0,25) 62,6/s. P20 CONFIRMADA em dev. O A6 reduz o atraso de A (0,087 para 0,025 s) e de B (0,081 para 0,034 s) em relação ao A0, porque Q tem enlace próprio; o A6L é idêntico ao A0 porque o limite de 48,8/s não atua sobre A a 20 Hz.
