@@ -327,3 +327,12 @@ Escopo da confirmação (decidido em 2026-12-20): entram E1, E2 e E3 como em "Hi
    P21: em topo = 2, o A4s não leva nenhum Interest a Q (blackhole_q = 0) e fica a até 5 p.p. de ISR do A1; o A4 restaura a ISR a pelo menos 95% da do A0. Se P21 falhar (por exemplo, o hint não for consumido em R2), reporta-se, e isso não sustenta a necessidade do hint.
 Motivação em dev: com Q a um salto (topo = 1), A4 e A4s têm ISR idêntica e o hint só acrescenta ~21 B por Interest.
 Em todas as execuções da matriz, kWin = 1 e tMin = 5 s são passados explicitamente (o padrão compilado ainda é kWin = 2).
+
+## Resultado de dev de topo = 2 e emenda da P21 (2026-12-20; semente 1)
+Dev (ρ = 2, pico 20 Hz): A0 ISR 1,000 (atraso 0,024 s); A1 0,432 (3,33 s); A4 com hint, qFrac 0,5: ISR 1,000, atraso 0,024 s, 1455 Interests em Q e 0 no produtor (o hint atravessa R2 e é consumido em Q); A4s sem hint, qFrac 0,5: ISR 1,000, atraso 0,119 s, 0 em Q e 1455 no produtor; A5 (kWin = 1): ISR 0,982, atacante marcado em 11 s.
+P21 refutada na parte de ISR: o A4s não ficou a até 5 p.p. do A1 (1,000 contra 0,432). Causa: o limite qFrac atua sobre o tráfego desviado com ou sem hint, então o A4s com qFrac 0,5 age como limitador. A parte "o A4s não leva nenhum Interest a Q" foi confirmada (blackhole_q = 0). A afirmação sobre a ISR foi erro de especificação meu, e não de implementação.
+Emenda (antes de qualquer execução com qFrac = 0 em topo = 2): o controle de necessidade do hint é o par A4 e A4s com qFrac = 0.
+P21b: ISR(A4s, qFrac = 0) ≤ ISR(A1) + 5 p.p.; ISR(A4, qFrac = 0) ≥ 0,95 · ISR(A0).
+P21c (qFrac = 0,5): ISR(A4s) ≥ 0,95 · ISR(A0), mas o atraso do A4s é pelo menos 3 vezes o do A4 (dev: 0,119 s contra 0,024 s).
+E5 passa a ter A4 e A4s com qFrac ∈ {0; 0,5}, além dos demais braços.
+Correção de código (2026-12-20): a primeira versão do patch de usuário B lia o id da face depois de Simulator::Destroy() e derrubava as execuções com nUserB = 1; corrigido por scripts/patch_faceb_fix.py. Nenhuma execução afetada entra em resultado.
