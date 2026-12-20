@@ -285,3 +285,26 @@ Detector: Random Forest sobre `ratio`, treinado em todas as execuções de trein
 - kWin ∈ {1, 2, 3}, com tMin = 5 s: escolhe-se o menor kWin sem nenhuma face de usuário marcada em ρ = 0 (picos 0, 40, 60 e 80 Hz, sementes 6 a 10). Se nenhum satisfizer, o de menos execuções com face de usuário marcada; empate, o menor tempo até detecção em ρ = 2 (pico 20 Hz).
 - tMin ∈ {2, 5, 10}, com o kWin escolhido: o menor valor sem oscilação (face marcada e desmarcada mais de uma vez) em nenhuma execução. Se nenhuma face de usuário for marcada em nenhuma execução, tMin não é exercitado, fica em 5 s e isso é relatado.
 Limite conhecido: o tempo até detecção é pelo menos kWin segundos, e nesse intervalo o usuário sofre o ataque sem defesa (o A2 age desde o primeiro segundo).
+
+## Resultado da calibração de kWin e tMin (dev, sementes 6 a 10; 2026-12-19)
+Pela regra declarada: kWin = 1 (0 de 20 execuções com ρ = 0 tiveram face de usuário marcada, em todos os tMin); tMin = 5 s, não exercitado (nenhuma face de usuário foi marcada, logo não houve desmarcação). Tempo até detecção igual nas 5 sementes: 1,0 s (kWin = 1), 2,0 s (kWin = 2), 3,0 s (kWin = 3). Limiar efetivo do modelo: ratio ≤ ~0,022 (cortes das 50 árvores entre 0,0217 e 0,0294; cada árvore tem um único corte).
+Limite: só ρ = 0 e ρ = 2 com atacante único e pico de 20 Hz foram exercitados.
+
+## Emenda à calibração (declarada ANTES de rodar; sementes 6 a 10)
+Motivo: a calibração acima não exercita ataque sob pico legítimo nem ataque distribuído, onde o usuário tem mais chance de ser marcado por engano (na avaliação offline, FPR de janela do usuário de 1 a 3,4% com nAtk de 4 a 32).
+Verificação: A5 com kWin ∈ {1, 2}, tMin = 5 s, qFrac = 0,5, ρ = 2, picos {40, 60, 80} Hz, nAtk ∈ {1, 8, 32}, sementes 6 a 10.
+Regra: kWin = 1 se nenhuma face de usuário for marcada em nenhuma dessas execuções; caso contrário, kWin = 2. Congelado junto com protocol-v1.
+
+## H6: resultado em dev (sementes 1 a 3) e predições, declaradas antes de qualquer semente de confirmação
+θ6 = 1 p.p. de ISR (H6: CFP(A6) − CFP(A6L) > θ6, por actFrac e pico), lida junto com a vazão útil, no mesmo sentido (Seção 4.7.2).
+Dados de dev (CFP em p.p. de ISR):
+- ρ = 0: A6 custa 0,0 em todos os picos. A6L custa 0,0 com actFrac 0,5 e 1,0, e com 0,25 em 40 Hz; com 0,25: −0,0 em 60 Hz (−20,6% de vazão) e −4,8 em 80 Hz (−41,5%).
+- ρ = 2 (referência A4), picos 40/60/80: A6 (qFrac 0,5): −7,8/−12,5/−16,4. A6L 0,25: 0,0/0,0/−6,7. A6L 0,5: 0,0/−0,9/−2,1. A6L 1,0: −11,3/−14,6/−20,2.
+Predições: P14 (ρ = 0) A6 ≥ A6L, com diferença só onde o limite fica abaixo do pico (actFrac 0,25, picos de 60 e 80 Hz; na ISR só aos 80 Hz). P15 (ρ = 2) H6 refutada com actFrac 0,25 e 0,5: um limitador bem calibrado custa menos ao usuário que o desvio com qFrac = 0,5. P16 (ρ = 2) H6 confirmada com actFrac 1,0, por 2 a 4 p.p. de ISR.
+Leitura prevista: o custo do falso positivo depende mais da calibração do limite (rlFrac, actFrac, qFrac) do que da escolha entre limitar e desviar.
+
+## A6s declarado ANTES de rodar (2026-12-19; dev, sementes 1 a 3)
+Hipótese: o desvio com atacante dividindo Q custa mais que o A6L(0,5) também porque o hint acrescenta cerca de 21 B por Interest (46,0 contra 24,6 B no E4, sem cabeçalhos de enlace): no sentido R1→Q, 50 Kbps comportam ~136 Interests/s com hint e ~250 sem, e o usuário (60 a 80 Hz) mais o atacante limitado a 0,5·C (~98/s) passam de 136/s.
+A6s: A6 com `--noHint=1`, ρ = 2, qFrac = 0,5, picos {40, 60, 80} Hz.
+Predição P17: ISR(A6s) − ISR(A6) ≥ 5 p.p. aos 60 e 80 Hz. Se ficar a menos de 5 p.p. do A6L(0,5), a diferença de bytes basta para explicar; se não recuperar ≥ 5 p.p., a hipótese é refutada e reportada.
+Se P17 valer, o hint tem custo comprovado nesta topologia e isso entra na discussão; o benefício dele está em topologias com Q a mais de um salto, que não foram testadas.
