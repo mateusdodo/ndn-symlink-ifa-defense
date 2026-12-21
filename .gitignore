@@ -10,3 +10,4 @@ sim/rate-trace*.txt
 *.pyc
 _bench/
 sim/results/
+logs/
