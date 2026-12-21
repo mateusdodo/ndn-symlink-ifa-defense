@@ -345,3 +345,44 @@ Exploratório fora do desenho (A em 40 Hz + B em 60 Hz, total acima da capacidad
 
 ## Resultado de dev da P20 completa (2026-12-20; semente 1; A em 20 Hz, B em 60 Hz, ρ = 0)
 G_B: A0 62,6/s; A2 (rlFrac 0,25) 46,2/s; A6 62,6/s; A6L (actFrac 0,25) 62,6/s. P20 CONFIRMADA em dev. O A6 reduz o atraso de A (0,087 para 0,025 s) e de B (0,081 para 0,034 s) em relação ao A0, porque Q tem enlace próprio; o A6L é idêntico ao A0 porque o limite de 48,8/s não atua sobre A a 20 Hz.
+
+## ESPECIFICAÇÃO CONGELADA (protocol-v1; escrita em 2026-12-20, antes de qualquer semente de confirmação)
+Em caso de conflito, esta seção prevalece sobre as anteriores, que ficam como registro histórico.
+
+### Artefatos congelados
+- Código, modelo e matriz: o conteúdo de sim/, ml/, docs/matrix_v1.csv e scripts/matrix.py no commit da tag protocol-v1. O executor (scripts/run_matrix.py confirm) recusa rodar com árvore suja ou com mudança nesses caminhos desde a tag.
+- Matriz: docs/matrix_v1.csv, 389 configurações (E1 119, E2 90, E2B 100, E3 72, E5 8, sem as 6 duplicadas) × sementes 101 a 130 = 11.670 execuções. Cada execução roda uma única vez. Só se repete, sem olhar o resultado, a que falhar por infraestrutura (stderr.txt e _log.tsv); a que seguir faltando é excluída e contada.
+- Detector: Random Forest sobre `ratio`, 50 árvores, profundidade máxima 5, mínimo de 5 amostras por folha, random_state 42, treinado em ml/dataset_dev.csv (sementes 1 a 5), exportado por ml/export_rf.py (md5 do conjunto de treino no cabeçalho de rf-model.hpp). kWin = 1, tMin = 5 s, janela de 1 s, faces de consumo avaliadas.
+- Parâmetros: gargalo e Q de 50 Kbps (100 Kbps onde a matriz indicar), qFrac = 0,5 em A4, A5 e A6 salvo indicação, A2 e as variantes L com limites {0,25; 0,5; 1,0}·C (C nominal = 195,3 Interests/s), prazo δ = 1 s.
+- Ambiente: imagem por digest (docs/env-v2.txt); cada lote grava em sim/results/confirm/_env.txt o commit, o SHA-256 do binário e da matriz e o digest da imagem.
+
+### Medidas (por execução, sobre os Interests do usuário A enviados nos segundos 10 a 24)
+ISR com prazo, vazão útil G (Data no prazo por segundo, dividida por 15 s), atraso médio, como na Seção 4.7.2, calculadas de isr.csv. Para o usuário B, as mesmas medidas de isrB.csv. CFP e C^G_FP como nas Equações 4.2 e 4.3.
+
+### Hipóteses, limiares e célula primária
+H1: ISR(A5) − ISR(A1) ≥ 25 p.p. Primária: ρ = 2, pico 20 Hz.
+H2: ISR(A5) − ISR(A2) ≥ −5 p.p. (não inferioridade), por rlFrac. Primárias: E1 com ρ = 2, pico 20 Hz, e E3 com nAtk = 8, pico 20 Hz, para os três rlFrac (6 comparações, correção de Holm). As demais células são reportadas em tabelas completas como secundárias.
+H3: FPR por janela do Random Forest ≤ 5%. Offline: validação agrupada por execução, deixando um ρ fora e deixando um pico fora, com ml/train_eval.py e FEATS = ["ratio"], sobre ml/dataset_dev.csv, sem ajuste de hiperparâmetros. Online (secundária pré-especificada): fração de janelas de faces de usuário com pos = 1 em detector.csv das execuções A5 da confirmação.
+H4: CFP(A6) = ISR(A6) − ISR(A4 de mesma qFrac e mesma Q) ≥ −20 p.p. com ρ = 2, qFrac 0,5, Q de 50 Kbps. Confirmada só se o limite inferior do IC estiver acima de −20 nos três picos (40, 60 e 80 Hz).
+H5: C^G_FP(A6) − C^G_FP(A2) > 0 em ρ = 0, pareado com o A0, por rlFrac e pico (9 células, Holm), com A6 em qFrac 0,5 e Q de 50 Kbps. Previsão (Seção 4.7.1): só rlFrac = 0,25 confirma.
+H6: ISR(A6) − ISR(A6L) > θ6 = 1 p.p. (a referência do CFP se cancela), por ρ ∈ {0, 2}, actFrac e pico (18 células, Holm), lida junto com a vazão no mesmo sentido. Predições P14 a P16 da declaração de 2026-12-19.
+Regra de decisão (Seção 4.7.4): confirmada se o IC de 95% da diferença está inteiro do lado previsto de θ, refutada se está inteiro do lado contrário, inconclusiva se contém θ.
+
+### Predições secundárias pré-especificadas (cada uma com sua família de Holm)
+P18 (E3, nAtk ∈ {8, 16, 32}, pico 20 Hz): ISR(A5) − ISR(A5L) ≥ +20 p.p. com actFrac 0,5 e com 1,0.
+P17 (E2, ρ = 2, qFrac 0,5, Q de 50 Kbps, picos 60 e 80 Hz): ISR(A6s) − ISR(A6) ≥ +5 p.p.
+P19 e P20 (E2B), P21b e P21c (E5): como declaradas em 2026-12-20.
+As previsões do Exp. 3 de 2026-11-24 (A2 com rlFrac 0,5 perde o efeito com nAtk ≥ 4; o A4 não depende de nAtk) valem para o E3.
+A comparação A5 contra A5L (E1 e E3) é a única que atribui efeito à ação; comparações com o A2 não atribuem efeito ao desvio nem ao hint.
+
+### Estatística
+Pareamento por semente entre braços que instalam as mesmas aplicações; o A0 fica fora do pareamento em cenários com ataque. IC de 95% por bootstrap percentil das 30 diferenças pareadas (10.000 reamostragens, semente 12345). Wilcoxon de postos sinalizados bilateral, α = 0,05, com correção de Holm dentro de cada família; empate total entre braços reporta p = 1. Tamanho de efeito: Cliff's delta. Células com execuções faltando reportam o n efetivo.
+
+### Fora do escopo da confirmação
+Face compartilhada (S1 e S2) e braços por prefixo (A4p, A5p, A5pL); suas previsões (P8 a P13) e resultados de dev permanecem exploratórios.
+
+### E4 (sobrecusto)
+Sementes 201 a 205, binário final, máquina sem outra carga, depois da matriz; M1 a M3 como na Seção 4.6, com uma configuração adicional --noHint=1 para medir os bytes do hint sem a mistura de nomes.
+
+### Desvios
+Qualquer mudança depois da tag entra em "Desvio do protocolo" com data e motivo.
