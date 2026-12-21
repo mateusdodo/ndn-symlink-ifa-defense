@@ -386,3 +386,14 @@ Sementes 201 a 205, binário final, máquina sem outra carga, depois da matriz; 
 
 ### Desvios
 Qualquer mudança depois da tag entra em "Desvio do protocolo" com data e motivo.
+
+## RESULTADOS DA CONFIRMAÇÃO (2026-12-21; protocol-v1; 11.670 execuções, 0 falhas, 0 repetidas)
+Tabelas completas: docs/resultados/ (hypotheses.md, hypotheses.csv, summary_by_config.csv); manifesto SHA-256: docs/manifest_confirm.sha256.
+H1 confirmada: +48,49 p.p. [46,67; 50,30]. H2 confirmada nas 6 células primárias: −2,18 [−2,52; −1,85] e −2,18 [−2,53; −1,86] (rlFrac 0,25 e 0,5), +4,09 (1,0) no E1; +49,53, +53,43 e +53,43 no E3 (nAtk = 8).
+H3 confirmada: offline (analysis/h3_offline.py, que reproduz as partições de ml/train_eval.py com FEATS = ["ratio"] porque ml/ está congelado) FPR de 0,60%, 0,80% e 0,60% (pior parte 0,86%, 1,03% e 0,86%), recall de 100%; online 0,06% [0,05; 0,08].
+H4 confirmada nos três picos: −7,83 [−8,28; −7,40], −12,89 [−13,29; −12,49] e −16,55 [−17,14; −15,97] p.p.
+H5: confirmada só com rlFrac 0,25 (+1,05, +20,23 e +41,20 em C^G_FP); com 0,5 e 1,0 a diferença é ≈ 0 (de −0,01 a −0,19), classificada como refutada (5) ou inconclusiva (1) pela regra. Previsão do protocolo confirmada.
+H6: 4 de 18 confirmadas (ρ = 0, actFrac 0,25, 80 Hz: +6,00 [5,14; 6,90]; ρ = 2, actFrac 1,0: +3,67, +2,21 e +2,26) e 14 refutadas; com ρ = 2 e actFrac 0,25 ou 0,5 o limitador custa menos ao usuário marcado por engano (−6,95 a −14,53 p.p. a favor do limitador). P14, P15 e P16 confirmadas.
+P17 confirmada (+12,05 e +14,53; o A6s coincide com o A6L de actFrac 0,5). P18 confirmada (+53,43 a +54,31). P20 confirmada (A2 0,25: 0,78 [0,77; 0,79]; A6 e A6L: 1,00). P21 confirmadas: A4s sem hint com qFrac 0 idêntico ao A1; A4 1,00; atraso A4s/A4 = 5,11 [5,00; 5,23]. Exp. 3 de 2026-11-24 confirmado (ISR do A2 de 39,5% a 46,9%).
+P19 parcialmente refutada (51 de 69 confirmadas, 3 inconclusivas, 15 refutadas): refutada para limites de 1,0·C (A2, A5L e A6L), para o A5L com 0,25 e 0,5 e inconclusiva para o A5 (atraso de detecção de 1 s); a previsão "qualquer braço com defesa" foi ampla demais.
+Limite: os ICs refletem a variação entre sementes de um simulador determinístico, e não a incerteza do modelo.

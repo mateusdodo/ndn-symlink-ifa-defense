@@ -1,0 +1,137 @@
+family,hyp,cell,n,estimativa,ic_lo,ic_hi,theta,direcao,p_wilcoxon,cliff_delta,decisao,nota,p_holm
+H1,ISR(A5) - ISR(A1) >= 25 p.p.,"rho=2, pico 20",30,48.4901,46.6676,50.3003,25,ge,0.0000,1.0000,confirmada,,0.0000
+H2,ISR(A5) - ISR(A2) >= -5 p.p.,"E1 rho=2 pico 20, rlFrac=0.25",30,-2.1836,-2.5210,-1.8466,-5,ge,0.0000,-1.0000,confirmada,,0.0000
+H2,ISR(A5) - ISR(A2) >= -5 p.p.,"E1 rho=2 pico 20, rlFrac=0.5",30,-2.1836,-2.5261,-1.8578,-5,ge,0.0000,-1.0000,confirmada,,0.0000
+H2,ISR(A5) - ISR(A2) >= -5 p.p.,"E1 rho=2 pico 20, rlFrac=1",30,4.0869,3.4689,4.7628,-5,ge,0.0000,0.9867,confirmada,,0.0000
+H2,ISR(A5) - ISR(A2) >= -5 p.p.,"E3 nAtk=8 pico 20, rlFrac=0.25",30,49.5283,47.9247,51.1511,-5,ge,0.0000,1.0000,confirmada,,0.0000
+H2,ISR(A5) - ISR(A2) >= -5 p.p.,"E3 nAtk=8 pico 20, rlFrac=0.5",30,53.4279,51.9704,54.9027,-5,ge,0.0000,1.0000,confirmada,,0.0000
+H2,ISR(A5) - ISR(A2) >= -5 p.p.,"E3 nAtk=8 pico 20, rlFrac=1",30,53.4279,51.9699,54.8947,-5,ge,0.0000,1.0000,confirmada,,0.0000
+H4,CFP(A6) >= -20 p.p.,"rho=2, qFrac=0,5, Q=50 Kbps, pico 40",30,-7.8268,-8.2795,-7.4001,-20,ge,0.0000,-1.0000,confirmada,,0.0000
+H4,CFP(A6) >= -20 p.p.,"rho=2, qFrac=0,5, Q=50 Kbps, pico 60",30,-12.8911,-13.2885,-12.4868,-20,ge,0.0000,-1.0000,confirmada,,0.0000
+H4,CFP(A6) >= -20 p.p.,"rho=2, qFrac=0,5, Q=50 Kbps, pico 80",30,-16.5546,-17.1370,-15.9708,-20,ge,0.0000,-1.0000,confirmada,,0.0000
+H5,CG_FP(A6) - CG_FP(A2) > 0,"rho=0, rlFrac=0.25, pico 40",30,1.0544,0.6369,1.5243,0,gt,0.0000,0.7089,confirmada,,0.0003
+H5,CG_FP(A6) - CG_FP(A2) > 0,"rho=0, rlFrac=0.25, pico 60",30,20.2326,19.1252,21.3481,0,gt,0.0000,1.0000,confirmada,,0.0000
+H5,CG_FP(A6) - CG_FP(A2) > 0,"rho=0, rlFrac=0.25, pico 80",30,41.2047,40.1935,42.1706,0,gt,0.0000,1.0000,confirmada,,0.0000
+H5,CG_FP(A6) - CG_FP(A2) > 0,"rho=0, rlFrac=0.5, pico 40",30,-0.0117,-0.0297,0.0000,0,gt,0.1797,-0.0667,refutada,,0.8986
+H5,CG_FP(A6) - CG_FP(A2) > 0,"rho=0, rlFrac=0.5, pico 60",30,-0.0074,-0.0186,0.0000,0,gt,0.1797,-0.0667,refutada,,0.8986
+H5,CG_FP(A6) - CG_FP(A2) > 0,"rho=0, rlFrac=0.5, pico 80",30,-0.0495,-0.2500,0.1117,0,gt,0.4445,-0.1000,inconclusiva,,0.8986
+H5,CG_FP(A6) - CG_FP(A2) > 0,"rho=0, rlFrac=1, pico 40",30,-0.0117,-0.0297,0.0000,0,gt,0.1797,-0.0667,refutada,,0.8986
+H5,CG_FP(A6) - CG_FP(A2) > 0,"rho=0, rlFrac=1, pico 60",30,-0.0074,-0.0186,0.0000,0,gt,0.1797,-0.0667,refutada,,0.8986
+H5,CG_FP(A6) - CG_FP(A2) > 0,"rho=0, rlFrac=1, pico 80",30,-0.1883,-0.3818,-0.0669,0,gt,0.0004,-0.5333,refutada,,0.0026
+H6,ISR(A6) - ISR(A6L) > 1 p.p.,"rho=0, actFrac=0.25, pico 40",30,-0.0108,-0.0289,0.0011,1,gt,0.0783,-0.0133,refutada,vazao: A6 - A6L = +0.44 Data/s,0.3915
+H6,ISR(A6) - ISR(A6L) > 1 p.p.,"rho=0, actFrac=0.25, pico 60",30,0.2761,0.1588,0.4146,1,gt,0.0000,0.4278,refutada,vazao: A6 - A6L = +12.28 Data/s,0.0002
+H6,ISR(A6) - ISR(A6L) > 1 p.p.,"rho=0, actFrac=0.25, pico 80",30,5.9972,5.1367,6.9020,1,gt,0.0000,1.0000,confirmada,vazao: A6 - A6L = +33.56 Data/s,0.0000
+H6,ISR(A6) - ISR(A6L) > 1 p.p.,"rho=0, actFrac=0.5, pico 40",30,-0.0117,-0.0297,0.0000,1,gt,0.1797,-0.0656,refutada,vazao: A6 - A6L = -0.00 Data/s,0.7188
+H6,ISR(A6) - ISR(A6L) > 1 p.p.,"rho=0, actFrac=0.5, pico 60",30,-0.0074,-0.0185,0.0000,1,gt,0.1797,-0.0156,refutada,vazao: A6 - A6L = -0.00 Data/s,0.7188
+H6,ISR(A6) - ISR(A6L) > 1 p.p.,"rho=0, actFrac=0.5, pico 80",30,-0.0201,-0.0342,-0.0085,1,gt,0.0180,-0.0678,refutada,vazao: A6 - A6L = -0.02 Data/s,0.1257
+H6,ISR(A6) - ISR(A6L) > 1 p.p.,"rho=0, actFrac=1, pico 40",30,-0.0117,-0.0297,0.0000,1,gt,0.1797,-0.0656,refutada,vazao: A6 - A6L = -0.00 Data/s,0.7188
+H6,ISR(A6) - ISR(A6L) > 1 p.p.,"rho=0, actFrac=1, pico 60",30,-0.0074,-0.0185,0.0000,1,gt,0.1797,-0.0156,refutada,vazao: A6 - A6L = -0.00 Data/s,0.7188
+H6,ISR(A6) - ISR(A6L) > 1 p.p.,"rho=0, actFrac=1, pico 80",30,0.0012,-0.0269,0.0392,1,gt,0.0395,-0.0300,refutada,vazao: A6 - A6L = -0.16 Data/s,0.2368
+H6,ISR(A6) - ISR(A6L) > 1 p.p.,"rho=2, actFrac=0.25, pico 40",30,-7.8264,-8.2721,-7.3880,1,gt,0.0000,-1.0000,refutada,vazao: A6 - A6L = -6.17 Data/s,0.0000
+H6,ISR(A6) - ISR(A6L) > 1 p.p.,"rho=2, actFrac=0.25, pico 60",30,-12.5113,-12.9510,-12.0738,1,gt,0.0000,-1.0000,refutada,vazao: A6 - A6L = -3.67 Data/s,0.0000
+H6,ISR(A6) - ISR(A6L) > 1 p.p.,"rho=2, actFrac=0.25, pico 80",30,-6.9466,-8.0885,-5.7343,1,gt,0.0000,-0.8867,refutada,vazao: A6 - A6L = +8.44 Data/s,0.0000
+H6,ISR(A6) - ISR(A6L) > 1 p.p.,"rho=2, actFrac=0.5, pico 40",30,-7.7823,-8.2201,-7.3624,1,gt,0.0000,-1.0000,refutada,vazao: A6 - A6L = -6.47 Data/s,0.0000
+H6,ISR(A6) - ISR(A6L) > 1 p.p.,"rho=2, actFrac=0.5, pico 60",30,-12.0466,-12.4412,-11.6517,1,gt,0.0000,-1.0000,refutada,vazao: A6 - A6L = -15.32 Data/s,0.0000
+H6,ISR(A6) - ISR(A6L) > 1 p.p.,"rho=2, actFrac=0.5, pico 80",30,-14.5292,-15.0630,-13.9975,1,gt,0.0000,-1.0000,refutada,vazao: A6 - A6L = -24.54 Data/s,0.0000
+H6,ISR(A6) - ISR(A6L) > 1 p.p.,"rho=2, actFrac=1, pico 40",30,3.6679,3.2278,4.0796,1,gt,0.0000,0.9533,confirmada,vazao: A6 - A6L = +5.26 Data/s,0.0000
+H6,ISR(A6) - ISR(A6L) > 1 p.p.,"rho=2, actFrac=1, pico 60",30,2.2095,1.6869,2.7435,1,gt,0.0000,0.8089,confirmada,vazao: A6 - A6L = +6.31 Data/s,0.0000
+H6,ISR(A6) - ISR(A6L) > 1 p.p.,"rho=2, actFrac=1, pico 80",30,2.2624,1.6269,2.8814,1,gt,0.0000,0.6444,confirmada,vazao: A6 - A6L = +8.95 Data/s,0.0000
+P18,ISR(A5) - ISR(A5L) >= 20 p.p.,"nAtk=8, pico 20, actFrac=0.5",30,53.4279,51.9714,54.9141,20,ge,0.0000,1.0000,confirmada,,0.0000
+P18,ISR(A5) - ISR(A5L) >= 20 p.p.,"nAtk=8, pico 20, actFrac=1",30,53.4279,51.9899,54.9078,20,ge,0.0000,1.0000,confirmada,,0.0000
+P18,ISR(A5) - ISR(A5L) >= 20 p.p.,"nAtk=16, pico 20, actFrac=0.5",30,54.3109,52.6505,56.0454,20,ge,0.0000,1.0000,confirmada,,0.0000
+P18,ISR(A5) - ISR(A5L) >= 20 p.p.,"nAtk=16, pico 20, actFrac=1",30,54.3109,52.6618,56.0625,20,ge,0.0000,1.0000,confirmada,,0.0000
+P18,ISR(A5) - ISR(A5L) >= 20 p.p.,"nAtk=32, pico 20, actFrac=0.5",30,54.0244,52.8533,55.2585,20,ge,0.0000,1.0000,confirmada,,0.0000
+P18,ISR(A5) - ISR(A5L) >= 20 p.p.,"nAtk=32, pico 20, actFrac=1",30,54.0244,52.8169,55.2336,20,ge,0.0000,1.0000,confirmada,,0.0000
+P17,ISR(A6s) - ISR(A6) >= 5 p.p.,"rho=2, qFrac=0,5, pico 60",30,12.0466,11.6470,12.4410,5,ge,0.0000,1.0000,confirmada,,0.0000
+P17,ISR(A6s) - ISR(A6) >= 5 p.p.,"rho=2, qFrac=0,5, pico 80",30,14.5292,13.9807,15.0654,5,ge,0.0000,1.0000,confirmada,,0.0000
+P19,"ISR_B(X) - ISR_B(A0) em [-2, +2] p.p.","B=10 Hz, pico 20, A4",30,0.0000,0.0000,0.0000,"(-2, 2)",in,,0.0000,confirmada,,
+P19,"ISR_B(X) - ISR_B(A0) em [-2, +2] p.p.","B=10 Hz, pico 20, A2 rl=0.25 rho=0",30,0.0000,0.0000,0.0000,"(-2, 2)",in,,0.0000,confirmada,,
+P19,"ISR_B(X) - ISR_B(A0) em [-2, +2] p.p.","B=10 Hz, pico 20, A2 rl=0.5 rho=0",30,0.0000,0.0000,0.0000,"(-2, 2)",in,,0.0000,confirmada,,
+P19,"ISR_B(X) - ISR_B(A0) em [-2, +2] p.p.","B=10 Hz, pico 20, A2 rl=1 rho=0",30,0.0000,0.0000,0.0000,"(-2, 2)",in,,0.0000,confirmada,,
+P19,"ISR_B(X) - ISR_B(A0) em [-2, +2] p.p.","B=10 Hz, pico 20, A5 rho=0",30,0.0000,0.0000,0.0000,"(-2, 2)",in,,0.0000,confirmada,,
+P19,"ISR_B(X) - ISR_B(A0) em [-2, +2] p.p.","B=10 Hz, pico 20, A6 rho=0",30,0.0000,0.0000,0.0000,"(-2, 2)",in,,0.0000,confirmada,,
+P19,"ISR_B(X) - ISR_B(A0) em [-2, +2] p.p.","B=10 Hz, pico 20, A5L a=0.25 rho=0",30,0.0000,0.0000,0.0000,"(-2, 2)",in,,0.0000,confirmada,,
+P19,"ISR_B(X) - ISR_B(A0) em [-2, +2] p.p.","B=10 Hz, pico 20, A5L a=0.5 rho=0",30,0.0000,0.0000,0.0000,"(-2, 2)",in,,0.0000,confirmada,,
+P19,"ISR_B(X) - ISR_B(A0) em [-2, +2] p.p.","B=10 Hz, pico 20, A5L a=1 rho=0",30,0.0000,0.0000,0.0000,"(-2, 2)",in,,0.0000,confirmada,,
+P19,"ISR_B(X) - ISR_B(A0) em [-2, +2] p.p.","B=10 Hz, pico 20, A6L a=0.25 rho=0",30,0.0000,0.0000,0.0000,"(-2, 2)",in,,0.0000,confirmada,,
+P19,"ISR_B(X) - ISR_B(A0) em [-2, +2] p.p.","B=10 Hz, pico 20, A6L a=0.5 rho=0",30,0.0000,0.0000,0.0000,"(-2, 2)",in,,0.0000,confirmada,,
+P19,"ISR_B(X) - ISR_B(A0) em [-2, +2] p.p.","B=10 Hz, pico 20, A6L a=1 rho=0",30,0.0000,0.0000,0.0000,"(-2, 2)",in,,0.0000,confirmada,,
+P19,"ISR_B(X) - ISR_B(A0) em [-2, +2] p.p.","B=10 Hz, pico 20, A2 rl=0.25 rho=2",30,0.0000,0.0000,0.0000,"(-2, 2)",in,,0.0000,confirmada,,
+P19,"ISR_B(X) - ISR_B(A0) em [-2, +2] p.p.","B=10 Hz, pico 20, A2 rl=0.5 rho=2",30,0.0000,0.0000,0.0000,"(-2, 2)",in,,0.0000,confirmada,,
+P19,"ISR_B(X) - ISR_B(A0) em [-2, +2] p.p.","B=10 Hz, pico 20, A2 rl=1 rho=2",30,-8.4250,-9.3654,-7.5478,"(-2, 2)",in,,-1.0000,refutada,,
+P19,"ISR_B(X) - ISR_B(A0) em [-2, +2] p.p.","B=10 Hz, pico 20, A5 rho=2",30,-2.0237,-2.4527,-1.6329,"(-2, 2)",in,,-0.9667,inconclusiva,,
+P19,"ISR_B(X) - ISR_B(A0) em [-2, +2] p.p.","B=10 Hz, pico 20, A6 rho=2",30,0.0000,0.0000,0.0000,"(-2, 2)",in,,0.0000,confirmada,,
+P19,"ISR_B(X) - ISR_B(A0) em [-2, +2] p.p.","B=10 Hz, pico 20, A5L a=0.25 rho=2",30,-2.5142,-3.0416,-2.0326,"(-2, 2)",in,,-1.0000,refutada,,
+P19,"ISR_B(X) - ISR_B(A0) em [-2, +2] p.p.","B=10 Hz, pico 20, A5L a=0.5 rho=2",30,-2.8987,-3.4322,-2.4023,"(-2, 2)",in,,-1.0000,refutada,,
+P19,"ISR_B(X) - ISR_B(A0) em [-2, +2] p.p.","B=10 Hz, pico 20, A5L a=1 rho=2",30,-11.7686,-12.8391,-10.6920,"(-2, 2)",in,,-1.0000,refutada,,
+P19,"ISR_B(X) - ISR_B(A0) em [-2, +2] p.p.","B=10 Hz, pico 20, A6L a=0.25 rho=2",30,0.0000,0.0000,0.0000,"(-2, 2)",in,,0.0000,confirmada,,
+P19,"ISR_B(X) - ISR_B(A0) em [-2, +2] p.p.","B=10 Hz, pico 20, A6L a=0.5 rho=2",30,0.0000,0.0000,0.0000,"(-2, 2)",in,,0.0000,confirmada,,
+P19,"ISR_B(X) - ISR_B(A0) em [-2, +2] p.p.","B=10 Hz, pico 20, A6L a=1 rho=2",30,-8.4250,-9.3566,-7.5369,"(-2, 2)",in,,-1.0000,refutada,,
+P19,"ISR_B(X) - ISR_B(A0) em [-2, +2] p.p.","B=10 Hz, pico 40, A4",30,0.0000,0.0000,0.0000,"(-2, 2)",in,,0.0000,confirmada,,
+P19,"ISR_B(X) - ISR_B(A0) em [-2, +2] p.p.","B=10 Hz, pico 40, A2 rl=0.25 rho=0",30,0.0000,0.0000,0.0000,"(-2, 2)",in,,0.0000,confirmada,,
+P19,"ISR_B(X) - ISR_B(A0) em [-2, +2] p.p.","B=10 Hz, pico 40, A2 rl=0.5 rho=0",30,0.0000,0.0000,0.0000,"(-2, 2)",in,,0.0000,confirmada,,
+P19,"ISR_B(X) - ISR_B(A0) em [-2, +2] p.p.","B=10 Hz, pico 40, A2 rl=1 rho=0",30,0.0000,0.0000,0.0000,"(-2, 2)",in,,0.0000,confirmada,,
+P19,"ISR_B(X) - ISR_B(A0) em [-2, +2] p.p.","B=10 Hz, pico 40, A5 rho=0",30,0.0000,0.0000,0.0000,"(-2, 2)",in,,0.0000,confirmada,,
+P19,"ISR_B(X) - ISR_B(A0) em [-2, +2] p.p.","B=10 Hz, pico 40, A6 rho=0",30,0.0000,0.0000,0.0000,"(-2, 2)",in,,0.0000,confirmada,,
+P19,"ISR_B(X) - ISR_B(A0) em [-2, +2] p.p.","B=10 Hz, pico 40, A5L a=0.25 rho=0",30,0.0000,0.0000,0.0000,"(-2, 2)",in,,0.0000,confirmada,,
+P19,"ISR_B(X) - ISR_B(A0) em [-2, +2] p.p.","B=10 Hz, pico 40, A5L a=0.5 rho=0",30,0.0000,0.0000,0.0000,"(-2, 2)",in,,0.0000,confirmada,,
+P19,"ISR_B(X) - ISR_B(A0) em [-2, +2] p.p.","B=10 Hz, pico 40, A5L a=1 rho=0",30,0.0000,0.0000,0.0000,"(-2, 2)",in,,0.0000,confirmada,,
+P19,"ISR_B(X) - ISR_B(A0) em [-2, +2] p.p.","B=10 Hz, pico 40, A6L a=0.25 rho=0",30,0.0000,0.0000,0.0000,"(-2, 2)",in,,0.0000,confirmada,,
+P19,"ISR_B(X) - ISR_B(A0) em [-2, +2] p.p.","B=10 Hz, pico 40, A6L a=0.5 rho=0",30,0.0000,0.0000,0.0000,"(-2, 2)",in,,0.0000,confirmada,,
+P19,"ISR_B(X) - ISR_B(A0) em [-2, +2] p.p.","B=10 Hz, pico 40, A6L a=1 rho=0",30,0.0000,0.0000,0.0000,"(-2, 2)",in,,0.0000,confirmada,,
+P19,"ISR_B(X) - ISR_B(A0) em [-2, +2] p.p.","B=10 Hz, pico 40, A2 rl=0.25 rho=2",30,0.0000,0.0000,0.0000,"(-2, 2)",in,,0.0000,confirmada,,
+P19,"ISR_B(X) - ISR_B(A0) em [-2, +2] p.p.","B=10 Hz, pico 40, A2 rl=0.5 rho=2",30,0.0000,0.0000,0.0000,"(-2, 2)",in,,0.0000,confirmada,,
+P19,"ISR_B(X) - ISR_B(A0) em [-2, +2] p.p.","B=10 Hz, pico 40, A2 rl=1 rho=2",30,-10.9857,-11.9577,-10.0421,"(-2, 2)",in,,-1.0000,refutada,,
+P19,"ISR_B(X) - ISR_B(A0) em [-2, +2] p.p.","B=10 Hz, pico 40, A5 rho=2",30,-2.1283,-2.5867,-1.6804,"(-2, 2)",in,,-0.9667,inconclusiva,,
+P19,"ISR_B(X) - ISR_B(A0) em [-2, +2] p.p.","B=10 Hz, pico 40, A6 rho=2",30,0.0000,0.0000,0.0000,"(-2, 2)",in,,0.0000,confirmada,,
+P19,"ISR_B(X) - ISR_B(A0) em [-2, +2] p.p.","B=10 Hz, pico 40, A5L a=0.25 rho=2",30,-2.6302,-3.2056,-2.0935,"(-2, 2)",in,,-1.0000,refutada,,
+P19,"ISR_B(X) - ISR_B(A0) em [-2, +2] p.p.","B=10 Hz, pico 40, A5L a=0.5 rho=2",30,-3.3061,-3.9023,-2.7469,"(-2, 2)",in,,-1.0000,refutada,,
+P19,"ISR_B(X) - ISR_B(A0) em [-2, +2] p.p.","B=10 Hz, pico 40, A5L a=1 rho=2",30,-14.3135,-15.5359,-13.1347,"(-2, 2)",in,,-1.0000,refutada,,
+P19,"ISR_B(X) - ISR_B(A0) em [-2, +2] p.p.","B=10 Hz, pico 40, A6L a=0.25 rho=2",30,0.0000,0.0000,0.0000,"(-2, 2)",in,,0.0000,confirmada,,
+P19,"ISR_B(X) - ISR_B(A0) em [-2, +2] p.p.","B=10 Hz, pico 40, A6L a=0.5 rho=2",30,0.0000,0.0000,0.0000,"(-2, 2)",in,,0.0000,confirmada,,
+P19,"ISR_B(X) - ISR_B(A0) em [-2, +2] p.p.","B=10 Hz, pico 40, A6L a=1 rho=2",30,-10.9857,-11.9776,-10.0343,"(-2, 2)",in,,-1.0000,refutada,,
+P19,"ISR_B(X) - ISR_B(A0) em [-2, +2] p.p.","B=10 Hz, pico 60, A4",30,0.0000,0.0000,0.0000,"(-2, 2)",in,,0.0000,confirmada,,
+P19,"ISR_B(X) - ISR_B(A0) em [-2, +2] p.p.","B=10 Hz, pico 60, A2 rl=0.25 rho=0",30,0.0000,0.0000,0.0000,"(-2, 2)",in,,0.0000,confirmada,,
+P19,"ISR_B(X) - ISR_B(A0) em [-2, +2] p.p.","B=10 Hz, pico 60, A2 rl=0.5 rho=0",30,0.0000,0.0000,0.0000,"(-2, 2)",in,,0.0000,confirmada,,
+P19,"ISR_B(X) - ISR_B(A0) em [-2, +2] p.p.","B=10 Hz, pico 60, A2 rl=1 rho=0",30,0.0000,0.0000,0.0000,"(-2, 2)",in,,0.0000,confirmada,,
+P19,"ISR_B(X) - ISR_B(A0) em [-2, +2] p.p.","B=10 Hz, pico 60, A5 rho=0",30,0.0000,0.0000,0.0000,"(-2, 2)",in,,0.0000,confirmada,,
+P19,"ISR_B(X) - ISR_B(A0) em [-2, +2] p.p.","B=10 Hz, pico 60, A6 rho=0",30,0.0000,0.0000,0.0000,"(-2, 2)",in,,0.0000,confirmada,,
+P19,"ISR_B(X) - ISR_B(A0) em [-2, +2] p.p.","B=10 Hz, pico 60, A5L a=0.25 rho=0",30,0.0000,0.0000,0.0000,"(-2, 2)",in,,0.0000,confirmada,,
+P19,"ISR_B(X) - ISR_B(A0) em [-2, +2] p.p.","B=10 Hz, pico 60, A5L a=0.5 rho=0",30,0.0000,0.0000,0.0000,"(-2, 2)",in,,0.0000,confirmada,,
+P19,"ISR_B(X) - ISR_B(A0) em [-2, +2] p.p.","B=10 Hz, pico 60, A5L a=1 rho=0",30,0.0000,0.0000,0.0000,"(-2, 2)",in,,0.0000,confirmada,,
+P19,"ISR_B(X) - ISR_B(A0) em [-2, +2] p.p.","B=10 Hz, pico 60, A6L a=0.25 rho=0",30,0.0000,0.0000,0.0000,"(-2, 2)",in,,0.0000,confirmada,,
+P19,"ISR_B(X) - ISR_B(A0) em [-2, +2] p.p.","B=10 Hz, pico 60, A6L a=0.5 rho=0",30,0.0000,0.0000,0.0000,"(-2, 2)",in,,0.0000,confirmada,,
+P19,"ISR_B(X) - ISR_B(A0) em [-2, +2] p.p.","B=10 Hz, pico 60, A6L a=1 rho=0",30,0.0000,0.0000,0.0000,"(-2, 2)",in,,0.0000,confirmada,,
+P19,"ISR_B(X) - ISR_B(A0) em [-2, +2] p.p.","B=10 Hz, pico 60, A2 rl=0.25 rho=2",30,0.0000,0.0000,0.0000,"(-2, 2)",in,,0.0000,confirmada,,
+P19,"ISR_B(X) - ISR_B(A0) em [-2, +2] p.p.","B=10 Hz, pico 60, A2 rl=0.5 rho=2",30,0.0000,0.0000,0.0000,"(-2, 2)",in,,0.0000,confirmada,,
+P19,"ISR_B(X) - ISR_B(A0) em [-2, +2] p.p.","B=10 Hz, pico 60, A2 rl=1 rho=2",30,-14.1680,-15.2152,-13.1268,"(-2, 2)",in,,-1.0000,refutada,,
+P19,"ISR_B(X) - ISR_B(A0) em [-2, +2] p.p.","B=10 Hz, pico 60, A5 rho=2",30,-2.4987,-3.0477,-1.9726,"(-2, 2)",in,,-0.9333,inconclusiva,,
+P19,"ISR_B(X) - ISR_B(A0) em [-2, +2] p.p.","B=10 Hz, pico 60, A6 rho=2",30,0.0000,0.0000,0.0000,"(-2, 2)",in,,0.0000,confirmada,,
+P19,"ISR_B(X) - ISR_B(A0) em [-2, +2] p.p.","B=10 Hz, pico 60, A5L a=0.25 rho=2",30,-3.1301,-3.7456,-2.5189,"(-2, 2)",in,,-0.9667,refutada,,
+P19,"ISR_B(X) - ISR_B(A0) em [-2, +2] p.p.","B=10 Hz, pico 60, A5L a=0.5 rho=2",30,-3.7191,-4.3303,-3.1025,"(-2, 2)",in,,-0.9667,refutada,,
+P19,"ISR_B(X) - ISR_B(A0) em [-2, +2] p.p.","B=10 Hz, pico 60, A5L a=1 rho=2",30,-17.8865,-19.3748,-16.3022,"(-2, 2)",in,,-1.0000,refutada,,
+P19,"ISR_B(X) - ISR_B(A0) em [-2, +2] p.p.","B=10 Hz, pico 60, A6L a=0.25 rho=2",30,0.0000,0.0000,0.0000,"(-2, 2)",in,,0.0000,confirmada,,
+P19,"ISR_B(X) - ISR_B(A0) em [-2, +2] p.p.","B=10 Hz, pico 60, A6L a=0.5 rho=2",30,0.0000,0.0000,0.0000,"(-2, 2)",in,,0.0000,confirmada,,
+P19,"ISR_B(X) - ISR_B(A0) em [-2, +2] p.p.","B=10 Hz, pico 60, A6L a=1 rho=2",30,-14.1680,-15.2103,-13.1558,"(-2, 2)",in,,-1.0000,refutada,,
+P20,G_B(X) / G_B(A0),"A2 rl=0,25",30,0.7820,0.7732,0.7915,0.85,le,0.0000,-1.0000,confirmada,,0.0000
+P20,G_B(X) / G_B(A0),"A2 rl=0,5",30,1.0000,1.0000,1.0000,None,descritiva,1.0000,0.0000,descritiva,,1.0000
+P20,G_B(X) / G_B(A0),A2 rl=1,30,1.0000,1.0000,1.0000,None,descritiva,1.0000,0.0000,descritiva,,1.0000
+P20,G_B(X) / G_B(A0),A6,30,1.0000,1.0000,1.0000,"(0.98, 1.02)",in,1.0000,0.0000,confirmada,,1.0000
+P20,G_B(X) / G_B(A0),A6L a=0.25,30,1.0000,1.0000,1.0000,"(0.98, 1.02)",in,1.0000,0.0000,confirmada,,1.0000
+P20,G_B(X) / G_B(A0),A6L a=0.5,30,1.0000,1.0000,1.0000,"(0.98, 1.02)",in,1.0000,0.0000,confirmada,,1.0000
+P20,G_B(X) / G_B(A0),A6L a=1,30,1.0000,1.0000,1.0000,"(0.98, 1.02)",in,1.0000,0.0000,confirmada,,1.0000
+P21,"ISR(A4) / ISR(A0) >= 0,95 (qFrac=0)",topo=2,30,1.0000,1.0000,1.0000,0.95,ge,,0.0000,confirmada,,
+P21,ISR(A4s) / ISR(A0) (qFrac=0),topo=2,30,0.4949,0.4760,0.5139,0.95,descritiva,,-1.0000,descritiva,,
+P21,"ISR(A4) / ISR(A0) >= 0,95 (qFrac=0.5)",topo=2,30,1.0000,1.0000,1.0000,0.95,ge,,0.0000,confirmada,,
+P21,ISR(A4s) / ISR(A0) (qFrac=0.5),topo=2,30,1.0000,1.0000,1.0000,0.95,ge,,0.0000,confirmada,,
+P21,ISR(A4s) - ISR(A1) <= 5 p.p. (qFrac=0),topo=2,30,0.0000,0.0000,0.0000,5,le,1.0000,0.0000,confirmada,,1.0000
+P21,"atraso(A4s) / atraso(A4) >= 3 (qFrac=0,5)",topo=2,30,5.1083,4.9969,5.2253,3,ge,0.0000,1.0000,confirmada,,0.0000
+E3-2026-11-24,"ISR(A2, rlFrac=0,5) < 70%","nAtk=4, pico 20",30,46.9276,45.4249,48.3849,70,le,,,confirmada,,
+E3-2026-11-24,"ISR(A2, rlFrac=0,5) < 70%","nAtk=4, pico 60",30,42.6753,41.7471,43.5757,70,le,,,confirmada,,
+E3-2026-11-24,"ISR(A2, rlFrac=0,5) < 70%","nAtk=8, pico 20",30,44.2495,42.7443,45.6913,70,le,,,confirmada,,
+E3-2026-11-24,"ISR(A2, rlFrac=0,5) < 70%","nAtk=8, pico 60",30,40.8158,39.7350,41.8689,70,le,,,confirmada,,
+E3-2026-11-24,"ISR(A2, rlFrac=0,5) < 70%","nAtk=16, pico 20",30,43.3307,41.6149,45.0065,70,le,,,confirmada,,
+E3-2026-11-24,"ISR(A2, rlFrac=0,5) < 70%","nAtk=16, pico 60",30,40.6334,39.6460,41.5509,70,le,,,confirmada,,
+E3-2026-11-24,"ISR(A2, rlFrac=0,5) < 70%","nAtk=32, pico 20",30,43.3483,42.1824,44.5267,70,le,,,confirmada,,
+E3-2026-11-24,"ISR(A2, rlFrac=0,5) < 70%","nAtk=32, pico 60",30,39.4887,38.4968,40.4594,70,le,,,confirmada,,
+H3-online,FPR por janela (faces de usuario) <= 5%,todas as execucoes A5/A5L,3090,0.0622,0.0530,0.0848,5,le,,,confirmada,janelas de usuario: 117450; positivas: 73,
