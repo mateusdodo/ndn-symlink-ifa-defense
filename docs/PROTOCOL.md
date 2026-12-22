@@ -397,3 +397,11 @@ H6: 4 de 18 confirmadas (ρ = 0, actFrac 0,25, 80 Hz: +6,00 [5,14; 6,90]; ρ = 2
 P17 confirmada (+12,05 e +14,53; o A6s coincide com o A6L de actFrac 0,5). P18 confirmada (+53,43 a +54,31). P20 confirmada (A2 0,25: 0,78 [0,77; 0,79]; A6 e A6L: 1,00). P21 confirmadas: A4s sem hint com qFrac 0 idêntico ao A1; A4 1,00; atraso A4s/A4 = 5,11 [5,00; 5,23]. Exp. 3 de 2026-11-24 confirmado (ISR do A2 de 39,5% a 46,9%).
 P19 parcialmente refutada (51 de 69 confirmadas, 3 inconclusivas, 15 refutadas): refutada para limites de 1,0·C (A2, A5L e A6L), para o A5L com 0,25 e 0,5 e inconclusiva para o A5 (atraso de detecção de 1 s); a previsão "qualquer braço com defesa" foi ampla demais.
 Limite: os ICs refletem a variação entre sementes de um simulador determinístico, e não a incerteza do modelo.
+
+## RESULTADO DO E4 (2026-12-21; sementes 201 a 205; binário final, sha256 5346c072...92ac; 45 execuções sequenciais, ordem rotacionada por semente)
+M1: FIB idêntica antes e depois em todas as execuções; isr.csv idêntico entre as configurações do A4 em cada semente.
+M2: Interest desviado de 46,0 B com hint e 25,0 B sem hint (mesmos nomes): o hint acrescenta 21,0 B; ramo normal de 24,6 a 24,9 B.
+M3 (mediana, mínimo a máximo, ns por chamada): base do desvio 3478 (3220–4316) e normal 491 (448–603); desvio sem hint 3370 (3002–3756). Razões contra a base: FIB 10³: desvio ×0,99 e normal ×1,04; FIB 10⁴: desvio ×1,25 (1,2475; no limite do critério) e normal ×1,28; faces suspeitas 10², 10⁴ e 10⁶: desvio ×0,96, ×1,17 e ×1,30; normal ×1,50, ×1,89 e ×3,58.
+Previsões do E4: "ramo do desvio constante em relação à FIB" confirmada só no limite (1,2475 contra o teto de 1,25; no E4 de dev de 2026-12-01 foi ×1,43); "ramo normal pode crescer com a FIB" confirmada (×1,28 em 10⁴); "ambos crescem com o número de faces suspeitas" confirmada (desvio só a partir de 10⁶). Redação permitida: "sem reindexação da FIB"; não crescimento relevante do desvio com a FIB até 10⁴ entradas, no limite do critério; nunca "O(1)" nem "constante" sem qualificação.
+Observação: o custo do desvio vem da cópia do Interest, e não do hint (desvio sem hint dentro da mesma faixa); o hint custa bytes.
+Limites: VM, só o callback da estratégia; um comando de análise rodou durante a semente 201 (às 17:28:51), sem sinal de perturbação nos valores dessa semente; cinco repetições por configuração.

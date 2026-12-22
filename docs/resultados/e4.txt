@@ -1,0 +1,22 @@
+(arm,fibN,suspN,noHint) reps | ramo desvio ns/chamada | ramo normal ns/chamada | B desvio | B normal | FIB igual
+(0, 0, 0, 0) 5 |       - |     304 (247-384) | - | 24.6 | True
+(1, 0, 0, 0) 5 |       - |     352 (314-405) | - | 24.9 | True
+(4, 0, 0, 0) 5 |    3478 (3220-4316) |     491 (448-603) | 46.0 | 24.6 | True
+(4, 0, 0, 1) 5 |    3370 (3002-3756) |     582 (532-654) | 25.0 | 24.6 | True
+(4, 0, 100, 0) 5 |    3328 (3192-3688) |     738 (603-757) | 46.0 | 24.6 | True
+(4, 0, 10000, 0) 5 |    4077 (3427-4407) |     926 (790-1038) | 46.0 | 24.6 | True
+(4, 0, 1000000, 0) 5 |    4512 (4133-6171) |    1757 (1527-2260) | 46.0 | 24.6 | True
+(4, 1000, 0, 0) 5 |    3436 (3254-3845) |     511 (491-568) | 46.0 | 24.6 | True
+(4, 10000, 0, 0) 5 |    4339 (3816-4588) |     629 (611-671) | 46.0 | 24.6 | True
+
+razao da mediana contra (4,0,0,0); 'constante' = dentro de [0.8, 1.25]
+(4, 0, 100, 0) desvio x0.96 (constante) normal x1.50 (cresce)
+(4, 0, 10000, 0) desvio x1.17 (constante) normal x1.89 (cresce)
+(4, 0, 1000000, 0) desvio x1.30 (cresce) normal x3.58 (cresce)
+(4, 1000, 0, 0) desvio x0.99 (constante) normal x1.04 (constante)
+(4, 10000, 0, 0) desvio x1.25 (constante) normal x1.28 (cresce)
+
+M2: Interest desviado com hint 46.0 B; sem hint 25.0 B (mesmos nomes); o hint acrescenta 21.0 B
+
+M1: FIB identica antes e depois em todas as execucoes: True
+mesma decisao de encaminhamento (isr.csv identico entre as configuracoes do A4 por semente): {'201': True, '202': True, '203': True, '204': True, '205': True}
